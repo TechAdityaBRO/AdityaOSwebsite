@@ -50,7 +50,7 @@ async function loadReleases() {
               : "";
             return `<a class="release-download" href="${escapeHtml(asset.browser_download_url)}" rel="noopener noreferrer" download>${kind}<span>${escapeHtml(asset.name)}${size} ↗</span></a>`;
           }).join("")
-        : '<span class="release-no-iso">No EXE or MSI attached to this release</span>';
+        : '<span class="release-no-installer">No EXE or MSI attached to this release</span>';
 
       const checksumLinks = checksums.map(asset =>
         `<a class="release-checksum" href="${escapeHtml(asset.browser_download_url)}" rel="noopener noreferrer">${escapeHtml(asset.name)} ↗</a>`
