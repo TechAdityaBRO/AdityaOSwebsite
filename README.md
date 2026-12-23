@@ -16,7 +16,7 @@ Connect this repository to a Cloudflare Pages project with:
 | Framework preset | None |
 | Production branch | `main` |
 | Build command | *(leave blank)* |
-| Build output directory | `/` |
+| Build output directory | `.` |
 | Root directory | *(repository root)* |
 
 With Git integration enabled, Pages automatically deploys pushes to the production branch and can create preview deployments for pull requests.
