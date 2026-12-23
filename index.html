@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090d18">
-  <meta name="description" content="AdityaOS is a developer-focused Windows 11 setup app, available as matching EXE and MSI installers with reversible preferences.">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="AdityaOS is a developer-focused Windows 11 setup app with a clear, reversible setup experience.">
   <link rel="canonical" href="https://adityaos.runs-on.dev/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-  <title>AdityaOS — Windows setup for developers</title>
+  <title>AdityaOS — A better Windows setup</title>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -16,67 +19,69 @@
   <a class="brand" href="/" aria-label="AdityaOS home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>Aditya<span class="brand-light">OS</span></span></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
   <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-    <a href="#why">Why AdityaOS</a><a href="#principles">Principles</a><a href="#roadmap">Progress</a><a href="#downloads">Downloads</a>
-    <a class="nav-cta" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">Source code ↗</a>
+    <a href="#why">Overview</a><a href="#principles">Features</a><a href="#roadmap">Roadmap</a><a href="#downloads">Releases</a>
+    <a class="nav-source" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">GitHub ↗</a>
   </nav>
 </header>
 <main id="main">
-  <section class="hero section-shell">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="status-dot"></span> A SMALL PROJECT WITH A BIG IDEA</div>
-      <h1>Windows, set up<br><span class="gradient-text">the way I like it.</span></h1>
-      <p class="hero-lede">Hey, welcome to AdityaOS. I’m building a more focused Windows 11 setup for developers — delivered through one familiar installer, with reversible preferences and Windows security left switched on.</p>
-      <div class="hero-actions"><a class="button button-primary" href="#why">Get to know the project <span aria-hidden="true">↓</span></a><a class="button button-quiet" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">See the code ↗</a></div>
-      <p class="hero-note"><span class="live-dot"></span> IN DEVELOPMENT <span class="note-separator">·</span> EXE + MSI IN DEVELOPMENT</p>
-    </div>
-    <div class="hero-art" aria-label="Illustration of an AdityaOS desktop concept">
-      <div class="glow glow-one"></div><div class="glow glow-two"></div>
-      <div class="desktop-window">
-        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>AdityaOS / My workspace</span><span>✳</span></div>
-        <div class="window-body"><aside class="window-sidebar"><div class="mini-brand"><b></b> AdityaOS</div><div class="side-line active"></div><div class="side-line"></div><div class="side-line"></div><div class="side-spacer"></div><div class="side-line short"></div></aside>
-          <div class="window-content"><div class="welcome-label">A FRESH START</div><div class="welcome-title">Make room<br>for good work.</div>
-            <div class="widget-row"><div class="widget widget-large"><span>PROJECT STATUS</span><strong>Building the basics</strong><div class="fake-progress"><i></i></div></div><div class="widget widget-small"><span>MODE</span><strong>Focused</strong><b class="focus-orb"></b></div></div>
-            <div class="file-row"><b class="file-icon">⌘</b><span><strong>Developer setup</strong><small>Tools when you need them</small></span><em>↗</em></div><div class="file-row"><b class="file-icon purple">◇</b><span><strong>Personal settings</strong><small>Clear, reversible choices</small></span><em>↗</em></div>
-          </div>
-        </div><div class="desktop-taskbar"><span class="task-start">✣</span><span class="task-pill"></span><span class="task-pill"></span><span class="task-tray">◉ &nbsp; ◌ &nbsp; 12:30</span></div>
+  <section class="hero">
+    <div class="hero-orb orb-blue"></div><div class="hero-orb orb-pink"></div>
+    <div class="hero-inner section-shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> AN INDEPENDENT WINDOWS PROJECT</div>
+        <h1>Your Windows.<br><span class="gradient-text">Your workflow.</span></h1>
+        <p class="hero-lede">A more intentional Windows 11 setup for people who build things. Thoughtful defaults, a focused desktop direction, and settings you can understand and reverse.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#downloads">Explore the project <span>↘</span></a><a class="button button-plain" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">View source ↗</a></div>
+        <div class="hero-meta"><span><i class="meta-dot"></i> IN DEVELOPMENT</span><span>WINDOWS 11 · X64</span><span>EXE + MSI</span></div>
       </div>
-      <div class="float-chip chip-top"><span class="chip-icon">✦</span><span><b>Made for building</b><small>Developer-first direction</small></span></div>
-      <div class="float-chip chip-bottom"><span class="security-icon">✓</span><span><b>Security stays on</b><small>No risky shortcuts</small></span></div>
+      <div class="product-stage" aria-label="AdityaOS setup dashboard concept">
+        <div class="stage-label label-top">ADITYAOS / SETUP CENTER <span>PREVIEW</span></div>
+        <div class="app-window">
+          <div class="app-top"><div class="app-brand"><span class="brand-mark mini"><i></i><i></i><i></i><i></i></span> AdityaOS <span class="app-version">SETUP</span></div><div class="window-controls"><i></i><i></i><i></i></div></div>
+          <div class="app-layout">
+            <aside class="app-sidebar"><span class="sidebar-caption">WORKSPACE</span><div class="sidebar-link active"><b>◫</b> Overview</div><div class="sidebar-link"><b>⌘</b> Preferences</div><div class="sidebar-link"><b>◈</b> Security</div><div class="sidebar-link"><b>↻</b> Restore point</div><div class="sidebar-bottom"><span class="avatar">A</span><span>AdityaOS Setup<small>Local device</small></span></div></aside>
+            <div class="app-main"><div class="app-greeting"><div><span class="app-kicker">YOUR WORKSPACE</span><h2>Make it yours.</h2><p>A clear setup. No mystery tweaks.</p></div><span class="ready-pill"><i></i> READY TO CONFIGURE</span></div>
+              <div class="setup-card"><div class="setup-card-head"><span>SETUP OVERVIEW</span><span class="subtle-tag">CURRENT DEVICE</span></div><div class="setup-progress"><div class="progress-ring"><b>02</b><small>OPTIONS</small></div><div><strong>A focused starting point</strong><p>Choose the preferences that make sense for your workflow.</p></div></div><div class="progress-track"><i></i></div><div class="progress-foot"><span>CONFIGURATION</span><b>IN DEVELOPMENT</b></div></div>
+              <div class="preference-grid"><div class="preference-tile"><span class="tile-icon blue">⌁</span><span><b>Privacy choices</b><small>Clear and reversible</small></span><em>↗</em></div><div class="preference-tile"><span class="tile-icon lilac">⌘</span><span><b>Developer setup</b><small>Tools when you need them</small></span><em>↗</em></div></div>
+              <div class="security-strip"><span class="shield">✓</span><span><b>Windows protections stay on</b><small>Defender · Firewall · UAC · Updates</small></span><span class="kept">PRESERVED</span></div>
+            </div>
+          </div>
+          <div class="app-bottom"><span>● &nbsp; LOCAL SETUP</span><span>ADITYAOS PROJECT <b>↗</b></span></div>
+        </div>
+        <div class="stage-note note-left"><span class="note-icon">↶</span><span><b>Undo stays possible</b><small>Back up before applying</small></span></div>
+        <div class="stage-note note-right"><span class="note-icon mint">✓</span><span><b>Security-first</b><small>No risky shortcuts</small></span></div>
+      </div>
     </div>
-    <div class="hero-scroll"><span></span> TAKE A LOOK AROUND</div>
+    <div class="hero-bottom section-shell"><span>BUILT IN THE OPEN</span><span>01 — A SETUP EXPERIENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
   </section>
-  <div class="ticker"><div><span>BUILD WITH PURPOSE</span><i>✳</i><span>KEEP IT USEFUL</span><i>✳</i><span>SECURITY FIRST</span><i>✳</i><span>OPEN DEVELOPMENT</span><i>✳</i><span>BUILD WITH PURPOSE</span></div></div>
+  <section class="ticker"><div><span>MAKE IT USEFUL</span><i>✳</i><span>KEEP IT REVERSIBLE</span><i>✳</i><span>SECURITY FIRST</span><i>✳</i><span>BUILD IN THE OPEN</span><i>✳</i><span>MAKE IT USEFUL</span></div></section>
   <section class="content-section section-shell" id="why">
-    <div class="section-heading"><p class="eyebrow">01 / THE REASON</p><h2>Less clutter.<br><span class="muted-text">More getting-things-done.</span></h2><p>I like Windows, but I want my setup to feel more intentional. That’s the idea behind AdityaOS: start with a genuine, activated Windows installation and add a focused setup experience for coding, creating, and everyday use.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">01 / THE IDEA</p><h2>Less fiddling.<br><span class="muted-text">More making.</span></h2></div><p>AdityaOS starts with genuine Windows 11 and adds a focused setup experience for coding, creating, and everyday work. It is a customization project — not a replacement operating system or a modified Windows image.</p></div>
     <div class="feature-grid">
-      <article class="feature-card feature-highlight"><div class="feature-symbol">⌘</div><p class="card-kicker">FOR THE WORKFLOW</p><h3>Useful developer tools</h3><p>A sensible starting point for coding and building. Optional tools, not a mountain of preinstalled extras.</p><span class="card-decoration">01</span></article>
-      <article class="feature-card"><div class="feature-symbol violet">◈</div><p class="card-kicker">FOR THE DESKTOP</p><h3>Familiar, but more considered</h3><p>A Windows 11 and Fluent-inspired direction, with a consistent look and less visual noise.</p><span class="card-decoration">02</span></article>
-      <article class="feature-card"><div class="feature-symbol green">⌁</div><p class="card-kicker">FOR YOUR SETTINGS</p><h3>Choices you can understand</h3><p>Privacy, gaming, and workstation options should be clear, optional, and reversible.</p><span class="card-decoration">03</span></article>
+      <article class="feature-card feature-main"><div class="feature-top"><span class="feature-icon">⌘</span><span class="feature-number">01</span></div><p class="card-kicker">THE WORKFLOW</p><h3>Set up for building</h3><p>A practical developer-first direction. Useful choices, without filling your PC with extras you never asked for.</p><span class="card-arrow">↗</span></article>
+      <article class="feature-card"><div class="feature-top"><span class="feature-icon lilac">◈</span><span class="feature-number">02</span></div><p class="card-kicker">THE EXPERIENCE</p><h3>Familiar, more focused</h3><p>A Windows 11 and Fluent-inspired direction with consistent details and less visual noise.</p><span class="card-arrow">↗</span></article>
+      <article class="feature-card"><div class="feature-top"><span class="feature-icon mint">↶</span><span class="feature-number">03</span></div><p class="card-kicker">YOUR CONTROL</p><h3>Choices you can undo</h3><p>Preferences should be clear, optional, backed up, and reversible — never hidden system changes.</p><span class="card-arrow">↗</span></article>
     </div>
   </section>
-  <section class="experience-section" id="principles"><div class="section-shell experience-layout">
-    <div class="experience-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><span class="brand-mark large"><i></i><i></i><i></i><i></i></span></div><div class="orbit-label label-a">FOCUS</div><div class="orbit-label label-b">CREATE</div><div class="orbit-label label-c">BUILD</div><div class="orbit-label label-d">REPEAT</div></div>
-    <div class="experience-copy"><p class="eyebrow">02 / WHAT IT IS</p><h2>Not a new kernel.<br><span class="gradient-text">A better setup.</span></h2><p>AdityaOS is a Windows 11 setup and customization tool, not a replacement kernel or a modified Windows image. The same setup engine is packaged as an EXE and an MSI; both install the same app and apply the same reversible preferences.</p><a class="text-link" href="https://github.com/TechAdityaBRO/AdityaOS/blob/main/docs/INSTALLER.md" target="_blank" rel="noreferrer">How the build is planned ↗</a></div>
-  </div></section>
-  <section class="content-section section-shell" id="security"><div class="security-panel">
-    <div class="security-copy"><p class="eyebrow">03 / NON-NEGOTIABLES</p><h2>Make it yours.<br><span class="muted-text">Don’t make it weaker.</span></h2><p>A custom setup should not mean turning off the protections that keep a PC dependable. These are project principles. The installer does not disable Windows security features or change activation.</p><a class="text-link" href="https://github.com/TechAdityaBRO/AdityaOS/blob/main/docs/SECURITY.md" target="_blank" rel="noreferrer">Read the security notes ↗</a></div>
-    <div class="security-list"><div><span class="check">✓</span><span><b>Microsoft Defender</b><small>Keep real-time protection available</small></span><em>KEEP</em></div><div><span class="check">✓</span><span><b>Windows Firewall</b><small>Network protection stays enabled</small></span><em>KEEP</em></div><div><span class="check">✓</span><span><b>Secure Boot &amp; TPM</b><small>Preserve supported security features</small></span><em>KEEP</em></div><div><span class="check">✓</span><span><b>Windows Update &amp; Recovery</b><small>Keep servicing and recovery intact</small></span><em>KEEP</em></div></div>
+  <section class="dark-section" id="principles"><div class="section-shell dark-layout">
+    <div class="dark-copy"><p class="eyebrow light">02 / THE PRINCIPLES</p><h2>Make it yours.<br><span class="gradient-text">Keep it dependable.</span></h2><p>A custom setup should make your PC feel more personal, not less secure. The project keeps Windows' core protections and servicing intact.</p><a class="text-link" href="https://github.com/TechAdityaBRO/AdityaOS/blob/main/docs/SECURITY.md" target="_blank" rel="noreferrer">Read the security notes ↗</a></div>
+    <div class="principle-board"><div class="board-head"><span>WINDOWS BASELINE</span><span class="board-status"><i></i> PRESERVED</span></div><div class="principle-row"><span class="principle-symbol">✓</span><span><b>Microsoft Defender</b><small>Real-time protection remains available</small></span><em>KEEP ON</em></div><div class="principle-row"><span class="principle-symbol">✓</span><span><b>Windows Firewall</b><small>Network protection stays enabled</small></span><em>KEEP ON</em></div><div class="principle-row"><span class="principle-symbol">✓</span><span><b>UAC, Secure Boot &amp; TPM</b><small>Supported platform protections stay intact</small></span><em>PRESERVE</em></div><div class="principle-row"><span class="principle-symbol">✓</span><span><b>Updates &amp; Recovery</b><small>Windows servicing and recovery remain available</small></span><em>PRESERVE</em></div><div class="board-foot">NO ACTIVATION BYPASS <span>·</span> NO SECURITY DISABLING</div></div>
   </div></section>
   <section class="content-section section-shell roadmap-section" id="roadmap">
-    <div class="section-heading"><p class="eyebrow">04 / THE WORK IN PROGRESS</p><h2>One milestone<br><span class="muted-text">at a time.</span></h2><p>I’d rather get the installer right than publish packages that haven’t been tested. Here’s the honest state of the project.</p></div>
-    <div class="roadmap"><div class="roadmap-item done"><span class="roadmap-marker">✓</span><div><small>DONE</small><h3>Project foundation</h3><p>Repository structure, configuration, and security principles are in place.</p></div><span class="roadmap-state">COMPLETE</span></div>
-      <div class="roadmap-item current"><span class="roadmap-marker">02</span><div><small>NOW</small><h3>Shared installer engine</h3><p>A Windows setup window with reversible preferences, plus matching EXE and MSI packages. CI packaging and clean-machine testing are being fixed.</p></div><span class="roadmap-state">IN PROGRESS</span></div>
-      <div class="roadmap-item"><span class="roadmap-marker">03</span><div><small>NEXT</small><h3>Verified Windows setup</h3><p>Test install, apply, restore, upgrade, and uninstall behavior on clean Windows 11 virtual machines.</p></div><span class="roadmap-state">PLANNED</span></div>
-      <div class="roadmap-item"><span class="roadmap-marker">04</span><div><small>BEFORE RELEASE</small><h3>Publish both packages</h3><p>Build, checksum, and publish the EXE and MSI together after successful tests.</p></div><span class="roadmap-state">PLANNED</span></div>
-    </div><div class="roadmap-footer"><span>Want to follow along or contribute?</span><a class="button button-outline" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">Open the GitHub repo ↗</a></div>
+    <div class="section-heading"><div><p class="eyebrow">03 / THE ROADMAP</p><h2>Small steps.<br><span class="muted-text">Real progress.</span></h2></div><p>I'd rather ship a reliable setup than rush out a flashy download. Here's the honest state of the work, including the installer build issue being fixed.</p></div>
+    <div class="roadmap"><div class="roadmap-item done"><span class="roadmap-marker">✓</span><div><small>FOUNDATION</small><h3>Project structure &amp; principles</h3><p>Repository, configuration, and security boundaries are in place.</p></div><span class="roadmap-state">DONE</span></div>
+      <div class="roadmap-item current"><span class="roadmap-marker">02</span><div><small>IN PROGRESS</small><h3>One setup engine, two packages</h3><p>Matching EXE and MSI packages share the same setup experience. The Windows packaging pipeline needs a linker fix before it can produce verified installers.</p></div><span class="roadmap-state">BUILD FIX</span></div>
+      <div class="roadmap-item"><span class="roadmap-marker">03</span><div><small>NEXT</small><h3>Clean Windows testing</h3><p>Verify install, launch, apply, restore, upgrade, and uninstall in clean Windows 11 virtual machines.</p></div><span class="roadmap-state">PLANNED</span></div>
+      <div class="roadmap-item"><span class="roadmap-marker">04</span><div><small>THEN</small><h3>Publish a real release</h3><p>Ship both installers with SHA-256 checksums after the build and tests pass.</p></div><span class="roadmap-state">PLANNED</span></div>
+    </div><div class="roadmap-footer"><span>Follow the actual work — commits, checks, and issues.</span><a class="button button-outline" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">Open GitHub ↗</a></div>
   </section>
-  <section class="content-section section-shell releases-section" id="downloads">
-    <div class="release-heading"><div><p class="eyebrow">05 / DOWNLOADS &amp; RELEASES</p><h2>When it’s ready,<br><span class="gradient-text">you’ll find it here.</span></h2><p>The EXE and MSI will appear here automatically from GitHub Releases after the installer builds and tests pass. No mystery download buttons, and no pretend downloads.</p></div><a class="button button-quiet" href="https://github.com/TechAdityaBRO/AdityaOS/releases" target="_blank" rel="noreferrer">All GitHub releases ↗</a></div>
-    <div class="release-panel" id="release-list" aria-live="polite"><div class="release-empty"><span class="release-icon">↓</span><div><strong>No public installer release yet</strong><p>The installer pipeline is being fixed and tested. When both verified packages are published, their downloads and checksums will appear here.</p></div><span class="release-state">IN DEVELOPMENT</span></div></div>
-    <p class="release-footnote">Only download packages published in the official AdityaOS repository. Check the SHA-256 checksum before running an installer.</p>
-  </section>
-  <section class="closing-cta"><div class="section-shell closing-inner"><p class="eyebrow">THANKS FOR STOPPING BY</p><h2>Built in the open.<br><span class="gradient-text">Still being built.</span></h2><p>This is an independent project, and there’s plenty left to do. Follow the repo to see the real progress — including the bits that don’t make a flashy screenshot.</p><a class="button button-primary" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">Follow development ↗</a><div class="cta-glow"></div></div></section>
+  <section class="release-section" id="downloads"><div class="section-shell">
+    <div class="release-heading"><div><p class="eyebrow">04 / DOWNLOADS</p><h2>When it's ready,<br><span class="gradient-text">it's right here.</span></h2><p>Official releases are loaded directly from GitHub. No fake download buttons and no pretend version numbers.</p></div><a class="button button-plain" href="https://github.com/TechAdityaBRO/AdityaOS/releases" target="_blank" rel="noreferrer">GitHub Releases ↗</a></div>
+    <div class="release-panel" id="release-list" aria-live="polite"><div class="release-empty"><span class="release-icon">↓</span><div><strong>No public installer release yet</strong><p>The Windows installer build is being repaired. Verified EXE, MSI, and checksum files will appear here after a successful release.</p></div><span class="release-state">IN DEVELOPMENT</span></div></div>
+    <p class="release-footnote">Only use packages published by the official AdityaOS repository. Verify the SHA-256 checksum before running an installer.</p>
+  </div></section>
+  <section class="closing-cta"><div class="section-shell closing-inner"><p class="eyebrow">MADE IN THE OPEN</p><h2>Still building.<br><span class="gradient-text">Still getting better.</span></h2><p>AdityaOS is an independent project. Follow along for real progress — including the fixes behind the scenes.</p><a class="button button-dark" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">Follow development ↗</a><div class="closing-glow"></div></div></section>
 </main>
-<footer class="site-footer section-shell"><a class="brand" href="/"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>Aditya<span class="brand-light">OS</span></span></a><p>Made independently. Not affiliated with Microsoft.</p><div class="footer-links"><a href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://github.com/TechAdityaBRO/AdityaOS/blob/main/docs/INSTALLER.md" target="_blank" rel="noreferrer">Build notes ↗</a><a href="https://github.com/TechAdityaBRO/AdityaOS/releases" target="_blank" rel="noreferrer">Releases ↗</a></div><small>© <span id="year">2026</span> AdityaOS Project</small></footer>
+<footer class="site-footer section-shell"><a class="brand" href="/"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>Aditya<span class="brand-light">OS</span></span></a><p>Independent project. Not affiliated with Microsoft.</p><div class="footer-links"><a href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://github.com/TechAdityaBRO/AdityaOS/blob/main/docs/INSTALLER.md" target="_blank" rel="noreferrer">Build notes ↗</a><a href="https://github.com/TechAdityaBRO/AdityaOS/releases" target="_blank" rel="noreferrer">Releases ↗</a></div><small>© <span id="year">2026</span> AdityaOS Project</small></footer>
 <script src="/script.js" defer></script>
 </body></html>
