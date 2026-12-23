@@ -1,0 +1,30 @@
+# AdityaOS website design notes
+
+## Reference
+- Reference page: https://runs-on.dev/manage
+- Captured with Firecrawl on 2026-12-23.
+- The reference's inspected branding data identifies a dark palette, Satoshi body type, Bitcount Prop Single headings, IBM Plex Mono labels, 4px base spacing, and compact rounded controls.
+- Its inspected stylesheet exposes the core color tokens: paper #101010, card #080808, rule #212121, ink #f3f3f3, muted #9c9c9c, signal #fff, flag #d97757, and blue #4d7cff.
+- This site adapts those ideas for AdityaOS; it does not copy the reference's source stylesheet or brand assets.
+
+## AdityaOS tokens
+- Background: #101010
+- Surface: #080808
+- Divider: #212121
+- Primary text: #f3f3f3
+- Muted text: #9c9c9c
+- Accent signal: #98ff38 for small status markers only
+- Body: Satoshi
+- Display: Bitcount Prop Single
+- Technical labels: IBM Plex Mono
+- Radius: 4px
+- Layout: 1120px maximum content width, responsive single-column layout on narrow screens
+
+## Content rules
+- Describe the actual current scope: advertising ID and one consumer-suggestion user preference, with backup and restore.
+- Do not imply that AdityaOS replaces Windows, builds a modified Windows image, or performs broad system optimization.
+- Keep EXE and MSI release assets sourced from the official GitHub Releases API.
+- State that a CI build is not equivalent to a production-tested release.
+
+## Wallpaper
+The supplied Pinterest short link could not be resolved by Firecrawl or the available page fetcher during this update. Do not point CSS at the Pinterest HTML redirect. Add the original wallpaper image to `assets/` and reference it in the desktop hero after the user supplies the image file or a direct image URL.
