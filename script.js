@@ -27,7 +27,7 @@ async function loadReleases() {
     const response = await fetch(releasesUrl, { headers: { Accept: "application/vnd.github+json" } });
     if (!response.ok) throw new Error("Release feed is unavailable");
     const releases = await response.json();
-    const published = releases.filter(release => !release.draft && !release.prerelease);
+    const published = releases.filter(release => !release.draft);
     if (!published.length) return;
     releaseList.innerHTML = published.map(release => {
       const assets = (release.assets || []).filter(asset => /\.iso$/i.test(asset.name));
