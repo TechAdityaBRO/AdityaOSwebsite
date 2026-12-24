@@ -240,15 +240,26 @@ loadReleases();
     selection.style.width="18px"; selection.style.height="18px";
     selection.classList.add("is-visible");
     await wait(70); if(id!==runId)return;
+    const startX=clamp(left-8,4,innerWidth-24), startY=clamp(top-8,4,innerHeight-24);
+    const endX=clamp(left+width-8,4,innerWidth-24), endY=clamp(top+height-8,4,innerHeight-24);
+    await move(agent,startX,startY,180);
+    if(id!==runId)return;
+    // Simulate a held pointer dragging the lower-right resize handle.
+    const drag=agent.animate([
+      {transform:`translate3d(${startX}px,${startY}px,0) scale(1)`},
+      {transform:`translate3d(${endX}px,${endY}px,0) scale(.78)`},
+      {transform:`translate3d(${endX}px,${endY}px,0) scale(1)`}
+    ],{duration:420,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
     const grow=selection.animate([{width:"18px",height:"18px"},{width:width+"px",height:height+"px"}],
-      {duration:380,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
-    for(const [x,y] of [[left+width,top+height],[left,top+height],[left+width,top]]) {
+      {duration:420,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
+    await Promise.all([drag.finished.catch(()=>{}),grow.finished.catch(()=>{})]);
+    if(id!==runId)return;
+    await click(agent,endX,endY,id);
+    for(const [x,y] of [[left,top+height],[left+width,top]]) {
       if(id!==runId)return;
       const px=clamp(x-8,4,innerWidth-24), py=clamp(y-8,4,innerHeight-24);
       await move(agent,px,py,210); await click(agent,px,py,id);
     }
-    await grow.finished.catch(()=>{});
-    if(id!==runId)return;
     target.animate([{filter:"brightness(1.15)"},{filter:"none"}],{duration:360,easing:"ease-out"});
   }
 
