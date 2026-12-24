@@ -130,6 +130,53 @@ async function loadReleases() {
 
 loadReleases();
 
+// Dedicated downloads page: render only assets attached to published releases.
+async function loadDownloadPage() {
+  const latestNode = document.querySelector("#latest-release");
+  const historyNode = document.querySelector("#download-release-list");
+  if (!latestNode && !historyNode) return;
+  const empty = '<p class="loading-state">No published releases are currently available. Check the official GitHub release page.</p>';
+  try {
+    const response = await fetch(releasesUrl, { headers: { Accept: "application/vnd.github+json" } });
+    if (!response.ok) throw new Error("GitHub release request failed");
+    const releases = (await response.json()).filter(release => !release.draft);
+    if (!releases.length) {
+      if (latestNode) latestNode.innerHTML = empty;
+      if (historyNode) historyNode.innerHTML = empty;
+      return;
+    }
+    const renderAssets = release => {
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const installers = assets.filter(asset => /\.(exe|msi)$/i.test(asset.name));
+      const checksums = assets.filter(asset => /sha256|checksum/i.test(asset.name));
+      const links = installers.map(asset => {
+        const kind = /\.msi$/i.test(asset.name) ? "MSI" : "EXE";
+        return '<a href="' + escapeHtml(asset.browser_download_url) + '" target="_blank" rel="noreferrer">Download ' + kind + ' · ' + escapeHtml(asset.name) + '</a>';
+      });
+      checksums.forEach(asset => links.push('<a href="' + escapeHtml(asset.browser_download_url) + '" target="_blank" rel="noreferrer">SHA-256 · ' + escapeHtml(asset.name) + '</a>'));
+      if (!links.length) links.push('<a href="' + escapeHtml(release.html_url) + '" target="_blank" rel="noreferrer">Open release page · no installer assets</a>');
+      return links.join("");
+    };
+    const latest = releases[0];
+    if (latestNode) {
+      const date = new Date(latest.published_at || latest.created_at);
+      const dateText = Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+      latestNode.innerHTML = '<div class="latest-release-top"><span>' + escapeHtml(latest.tag_name) + '</span><span>' + escapeHtml(dateText) + '</span><span>' + (latest.prerelease ? "PRE-RELEASE" : "STABLE RELEASE") + '</span></div><h2>' + escapeHtml(latest.name || latest.tag_name) + '</h2><p>' + escapeHtml((latest.body || "AdityaOS installer release.").slice(0,420)) + '</p><div class="latest-release-actions">' + renderAssets(latest) + '<a href="' + escapeHtml(latest.html_url) + '" target="_blank" rel="noreferrer">Release notes ↗</a></div>';
+    }
+    if (historyNode) {
+      historyNode.innerHTML = releases.map(release => {
+        const date = new Date(release.published_at || release.created_at);
+        const dateText = Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+        return '<article class="download-release-entry"><div class="download-release-meta"><span>' + escapeHtml(release.tag_name) + '</span><span>' + escapeHtml(dateText) + '</span><span>' + (release.prerelease ? "PRE-RELEASE" : "STABLE") + '</span></div><h3>' + escapeHtml(release.name || release.tag_name) + '</h3><p>' + escapeHtml((release.body || "AdityaOS installer release.").slice(0,360)) + '</p><div class="download-release-actions">' + renderAssets(release) + '<a href="' + escapeHtml(release.html_url) + '" target="_blank" rel="noreferrer">Release notes ↗</a></div></article>';
+      }).join("");
+    }
+  } catch {
+    if (latestNode) latestNode.innerHTML = empty;
+    if (historyNode) historyNode.innerHTML = empty;
+  }
+}
+loadDownloadPage();
+
 
 // Design crew with real typewriter rendering; manual scrolling always takes control.
 (() => {

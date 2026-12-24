@@ -52,3 +52,11 @@ The supplied Pinterest short link could not be resolved by Firecrawl or the avai
 - Agents move to real element bounds; a visible trace frame follows each target while the build HUD reports the current element and progress.
 - The sequence scrolls targets into view, can be replayed, and has a skip control. It does not click links or alter page content.
 - Respects reduced-motion preferences and uses native CSS and browser APIs only.
+
+
+## Product pages and refreshed identity
+- Added static pages for comparison, downloads, security, roadmap and project overview. No server-side framework or backend is used.
+- Replaced the favicon with an original AdityaOS geometric A-mark and use the same SVG in the header and footer.
+- The comparison page distinguishes an installer utility (AdityaOS), an image builder (Tiny11 Builder), and two Windows Playbook projects (ReviOS and AtlasOS). Claims link to official project documentation and are not presented as independent performance benchmarks.
+- The downloads page reads published release assets and SHA-256 sidecars from the AdityaOS GitHub Releases API. The Content Security Policy explicitly permits this API in `connect-src`; the prior policy blocked the browser request.
+- Python build validation now checks that all required static pages and brand assets exist.

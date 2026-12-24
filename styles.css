@@ -332,3 +332,84 @@ html:not(.build-enabled) .build-stage { opacity:0!important; }
 @media(prefers-reduced-motion:reduce) {
   .build-typing-caret {display:none!important;animation:none}
 }
+
+/* AdityaOS brand mark and multi-page product UI */
+.wordmark { align-items:center; gap:8px; letter-spacing:-.065em; }
+.wordmark .brand-mark { display:block; width:28px; height:28px; flex:none; }
+.wordmark b { color:var(--ink); font-weight:500; margin-left:-8px; }
+.site-nav .nav-download { color:#101010; background:#f3f3f3; border:1px solid #f3f3f3; border-radius:4px; padding:8px 12px; }
+.site-nav .nav-download:hover { color:#101010; background:#d8d8d8; }
+.page-hero { padding:112px 0 76px; border-bottom:1px solid var(--rule); background:radial-gradient(ellipse at 80% 15%,#242424 0,transparent 48%),var(--paper); }
+.content-wrap { width:var(--page); max-width:1120px; margin-inline:auto; }
+.page-hero h1 { margin:32px 0 20px; font:400 clamp(52px,8vw,94px)/.98 var(--display); letter-spacing:-.055em; }
+.page-hero h1 span { color:var(--muted); }
+.page-lede { max-width:720px; color:#b7b7b7; font-size:17px; line-height:1.8; }
+.page-meta,.page-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 26px; margin-top:32px; }
+.page-meta span { color:var(--muted); font:9px var(--mono); letter-spacing:.08em; }
+.page-actions { gap:12px; }
+.content-section { padding:76px 0 84px; }
+.content-dark { background:#080808; border-block:1px solid var(--rule); }
+.compare-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:34px; background:var(--rule); border:1px solid var(--rule); }
+.compare-card { position:relative; min-height:300px; padding:28px; background:#0b0b0b; }
+.compare-card.is-aditya { background:#11160d; }
+.compare-index { color:var(--muted); font:9px var(--mono); letter-spacing:.08em; }
+.compare-card h2 { margin:28px 0 3px; font:400 32px/1.1 var(--display); }
+.compare-card p { margin:0; color:var(--muted); }
+.compare-card ul { padding-left:18px; margin:20px 0 18px; color:#c5c5c5; font-size:13px; }
+.compare-card li { margin:6px 0; }
+.table-scroll { margin-top:30px; overflow-x:auto; border:1px solid var(--rule); }
+.comparison-table { width:100%; min-width:850px; border-collapse:collapse; font-size:12px; }
+.comparison-table th,.comparison-table td { padding:16px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--rule); border-right:1px solid var(--rule); }
+.comparison-table thead th { color:#f3f3f3; background:#151515; font:10px var(--mono); letter-spacing:.04em; }
+.comparison-table tbody th { width:145px; color:#ddd; font-weight:600; }
+.comparison-table td { color:#bcbcbc; line-height:1.65; }
+.comparison-table tr:last-child th,.comparison-table tr:last-child td { border-bottom:0; }
+.table-note { color:var(--muted); font-size:12px; margin-top:18px; }
+.insight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin-top:36px; }
+.insight-grid article { border-top:1px solid #555; padding-top:17px; }
+.insight-grid h3,.security-copy-grid h3 { margin:0 0 10px; font-size:17px; font-weight:600; }
+.insight-grid p,.security-copy-grid p { color:var(--muted); font-size:13px; line-height:1.8; }
+.source-links { display:flex; flex-wrap:wrap; gap:12px 26px; margin-top:34px; padding-top:22px; border-top:1px solid var(--rule); }
+.source-links a { color:#ddd; font:10px var(--mono); border-bottom:1px solid #555; padding-bottom:5px; }
+.latest-release { margin-top:30px; border:1px solid var(--rule); background:#090909; padding:26px; }
+.loading-state { color:var(--muted); font:11px var(--mono); }
+.latest-release h2 { margin:8px 0; font:400 36px var(--display); }
+.latest-release p { color:var(--muted); font-size:13px; }
+.latest-release-top { display:flex; flex-wrap:wrap; align-items:center; gap:12px; color:var(--muted); font:9px var(--mono); }
+.latest-release-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+.latest-release-actions a { display:inline-flex; align-items:center; gap:10px; padding:12px 15px; border:1px solid #555; border-radius:4px; font:10px var(--mono); }
+.latest-release-actions a.primary { background:#f3f3f3; color:#101010; border-color:#f3f3f3; }
+.latest-release-actions a:hover { border-color:#98ff38; }
+.download-release-list { display:grid; gap:1px; margin-top:28px; background:var(--rule); border:1px solid var(--rule); }
+.download-release-entry { padding:24px; background:#0b0b0b; }
+.download-release-entry h3 { margin:8px 0; font-size:19px; }
+.download-release-entry p { max-width:800px; color:var(--muted); font-size:12px; }
+.download-release-meta { display:flex; flex-wrap:wrap; gap:14px; color:var(--muted); font:9px var(--mono); }
+.download-release-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.download-release-actions a { color:#ddd; border-bottom:1px solid #555; padding-bottom:4px; font:10px var(--mono); }
+.security-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin-top:32px; background:var(--rule); border:1px solid var(--rule); }
+.security-feature-grid article { min-height:165px; padding:22px; background:#0b0b0b; }
+.security-feature-grid b { color:#98ff38; font:10px var(--mono); }
+.security-feature-grid h2 { margin:25px 0 6px; font-size:17px; }
+.security-feature-grid p { color:var(--muted); font-size:12px; }
+.security-copy-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:36px; }
+.security-copy-grid h2 { margin:0 0 20px; font:400 clamp(32px,4vw,48px)/1.1 var(--display); }
+.security-copy-grid h2 span { color:var(--muted); }
+.security-copy-grid code { display:inline-block; max-width:100%; padding:12px; overflow-wrap:anywhere; background:#151515; color:#ddd; font:10px var(--mono); }
+.security-copy-grid ul { padding-left:18px; color:#ccc; font-size:13px; line-height:2; }
+.roadmap-list { display:grid; margin-top:34px; border-top:1px solid var(--rule); }
+.roadmap-list article { display:grid; grid-template-columns:150px 1fr; gap:26px; padding:25px 0; border-bottom:1px solid var(--rule); }
+.roadmap-state { align-self:start; justify-self:start; padding:6px 9px; border:1px solid #444; color:var(--muted); font:9px var(--mono); }
+.roadmap-state.done { color:#98ff38; border-color:#48612b; }
+.roadmap-state.active { color:#f0d27a; border-color:#665b32; }
+.roadmap-list h2 { margin:0 0 5px; font-size:18px; font-weight:600; }
+.roadmap-list p { margin:0; color:var(--muted); font-size:13px; }
+@media(max-width:760px) {
+ .page-hero { padding:78px 0 54px; }
+ .compare-cards,.insight-grid,.security-feature-grid,.security-copy-grid { grid-template-columns:1fr; }
+ .compare-card { min-height:0; }
+ .roadmap-list article { grid-template-columns:1fr; gap:10px; }
+ .page-meta { gap:10px 16px; }
+ .latest-release { padding:18px; }
+ .site-nav .nav-download { display:inline-flex; }
+}

@@ -34,13 +34,14 @@
   </div>
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="/" aria-label="AdityaOS home">aditya<span>os</span><i>®</i></a>
+      <a class="wordmark" href="/" aria-label="AdityaOS home"><img class="brand-mark" src="/assets/adityaos-mark.svg" alt="" width="28" height="28"><span>aditya</span><b>os</b><i>®</i></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#project">Project</a>
-        <a href="#scope">What it changes</a>
-        <a href="#security">Security</a>
-        <a href="#releases">Releases</a>
+        <a href="/#project">Project</a>
+        <a href="/compare/">Compare</a>
+        <a href="/security/">Security</a>
+        <a href="/roadmap/">Roadmap</a>
+        <a class="nav-download" href="/download/">Download</a>
         <a class="nav-github" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
       </nav>
     </div>
@@ -51,10 +52,10 @@
       <div class="hero-inner">
         <p class="eyebrow"><span class="live-dot"></span> INDEPENDENT WINDOWS PROJECT <span class="eyebrow-divider">/</span> X64</p>
         <h1>Windows setup.<br><span>Without the noise.</span></h1>
-        <p class="hero-lede">A small, transparent setup app for Windows 11. Two installer formats, one shared experience, and settings you can put back.</p>
+        <p class="hero-lede">A lightweight Windows setup utility with a deliberately narrow scope: user-level preferences, backups, and a clear restore path. Not a replacement operating system.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#releases">View releases <span>↘</span></a>
-          <a class="button button-secondary" href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">Read the source <span>↗</span></a>
+          <a class="button button-primary" href="/download/">Download AdityaOS <span>↓</span></a>
+          <a class="button button-secondary" href="/compare/">Compare projects <span>↗</span></a>
         </div>
         <div class="hero-facts" aria-label="Project facts">
           <div><span class="fact-label">PLATFORM</span><strong>Windows 11 x64</strong></div>
@@ -72,7 +73,7 @@
         <div class="project-copy">
           <p>AdityaOS runs on a genuine, properly licensed Windows installation. It is not a replacement kernel, a modified Windows image, or a bundle of hidden system tweaks.</p>
           <p>The EXE and MSI install the same native launcher and setup window. You get one implementation in the package format that suits your workflow.</p>
-          <a class="inline-link" href="https://github.com/TechAdityaBRO/AdityaOS/blob/main/docs/INSTALLER.md" target="_blank" rel="noreferrer">How the installer works <span>↗</span></a>
+          <a class="inline-link" href="/about/">How the installer works <span>↗</span></a>
         </div>
       </div>
       <div class="package-row">
@@ -100,7 +101,7 @@
     <section class="security-section section-wrap" id="security">
       <div class="section-topline"><span>03 — SECURITY BASELINE</span><span>KEEP WINDOWS PROTECTED</span></div>
       <div class="security-grid">
-        <div><h2>Personalise the setup.<br><span>Keep the safeguards.</span></h2><p>AdityaOS does not turn off core Windows protections, bypass licensing, or remove system components.</p><a class="inline-link" href="https://github.com/TechAdityaBRO/AdityaOS/blob/main/docs/SECURITY.md" target="_blank" rel="noreferrer">Read the security policy <span>↗</span></a></div>
+        <div><h2>Personalise the setup.<br><span>Keep the safeguards.</span></h2><p>AdityaOS does not turn off core Windows protections, bypass licensing, or remove system components.</p><a class="inline-link" href="/security/">Read the security overview <span>↗</span></a></div>
         <div class="protection-list">
           <div><span>✓</span> Microsoft Defender <small>PRESERVED</small></div>
           <div><span>✓</span> Windows Firewall <small>PRESERVED</small></div>
@@ -115,8 +116,8 @@
       <div class="section-wrap">
         <div class="section-topline"><span>04 — DOWNLOADS</span><span>OFFICIAL GITHUB RELEASES</span></div>
         <div class="release-heading">
-          <div><h2>Releases</h2><p>Published installers appear here when a verified release is available. No placeholder versions.</p></div>
-          <a class="inline-link" href="https://github.com/TechAdityaBRO/AdityaOS/releases" target="_blank" rel="noreferrer">Open GitHub Releases <span>↗</span></a>
+          <div><h2>Releases</h2><p>Live release data from GitHub, including installer files and SHA-256 checksums.</p></div>
+          <a class="inline-link" href="/download/">All downloads <span>↗</span></a>
         </div>
         <div class="release-panel" id="release-list" aria-live="polite">
           <div class="release-empty"><span class="empty-symbol">↓</span><div><strong>Checking published releases…</strong><p>Fetching release assets from the AdityaOS repository.</p></div></div>
@@ -139,9 +140,9 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <a class="wordmark" href="/">aditya<span>os</span><i>®</i></a>
+      <a class="wordmark" href="/"><img class="brand-mark" src="/assets/adityaos-mark.svg" alt="" width="28" height="28"><span>aditya</span><b>os</b><i>®</i></a>
       <p>Independent project. Not affiliated with Microsoft.</p>
-      <nav aria-label="Footer"><a href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://github.com/TechAdityaBRO/AdityaOS/releases" target="_blank" rel="noreferrer">Releases ↗</a><a href="https://github.com/TechAdityaBRO/AdityaOS/blob/main/LICENSE" target="_blank" rel="noreferrer">License ↗</a></nav>
+      <nav aria-label="Footer"><a href="/compare/">Compare</a><a href="/download/">Downloads</a><a href="/security/">Security</a><a href="/roadmap/">Roadmap</a><a href="https://github.com/TechAdityaBRO/AdityaOS" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://github.com/TechAdityaBRO/AdityaOS/blob/main/LICENSE" target="_blank" rel="noreferrer">License ↗</a></nav>
       <small>© <span id="year">2026</span> ADITYAOS PROJECT</small>
     </div>
   </footer>

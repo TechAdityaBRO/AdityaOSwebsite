@@ -25,6 +25,17 @@ With Git integration enabled, Pages automatically deploys pushes to the producti
 
 After the first successful deployment, open the Pages project in Cloudflare, go to **Custom domains**, and add `adityaos.runs-on.dev`. Follow the DNS instructions for the `runs-on.dev` zone. The zone must be accessible to the Cloudflare account managing the Pages project.
 
+## Site pages
+
+- `/` — project overview and live release feed
+- `/compare/` — source-linked comparison with Tiny11 Builder, ReviOS and AtlasOS
+- `/download/` — live installer assets and SHA-256 files
+- `/security/` — current security boundaries and restore behavior
+- `/roadmap/` — shipped work and planned validation
+- `/about/` — product scope and implementation
+
+The release widgets read the public GitHub Releases API from the browser. `_headers` explicitly allows `https://api.github.com` in `connect-src`; without that CSP permission, the release feed is blocked even though the repository has published releases.
+
 ## Local preview
 
 Run `python -m http.server 8080` from the repository root and open http://localhost:8080.
