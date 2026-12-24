@@ -131,7 +131,7 @@ async function loadReleases() {
 loadReleases();
 
 
-// Interactive-looking design crew: cursor moves, clicks, drags and resizes each target.
+// Design crew with real typewriter rendering; manual scrolling always takes control.
 (() => {
   const root = document.documentElement;
   const stage = document.querySelector(".build-stage");
@@ -144,7 +144,7 @@ loadReleases();
   const trace = document.querySelector(".build-trace");
   const agents = [...document.querySelectorAll(".build-agent")];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!stage || !hud || !trace || !agents.length || !replay || !skip) return;
+  if (!stage || !hud || !label || !progress || !replay || !skip || !trace || !agents.length) return;
 
   const selection = document.createElement("span");
   selection.className = "build-selection";
@@ -153,7 +153,10 @@ loadReleases();
   const clickFx = document.createElement("span");
   clickFx.className = "build-click";
   clickFx.setAttribute("aria-hidden", "true");
-  stage.append(selection, clickFx);
+  const typingCaret = document.createElement("span");
+  typingCaret.className = "build-typing-caret";
+  typingCaret.setAttribute("aria-hidden", "true");
+  stage.append(selection, clickFx, typingCaret);
 
   const steps = [
     [".site-header .header-inner", "LAYOUT / NAVIGATION"],
@@ -172,136 +175,155 @@ loadReleases();
     [".development-grid", "LAYOUT / DEVELOPMENT"],
     [".site-footer .footer-inner", "DETAIL / FOOTER"]
   ];
+  const typeSelectors = new Set([".hero .eyebrow", ".hero h1", ".project-grid h2", ".scope-grid h2", ".security-grid h2", ".release-heading h2", ".development-grid h2"]);
   let runId = 0;
+  let userHasScrolled = false;
   const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
-  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
 
-  function move(agent, x, y, duration = 430) {
-    const from = agent._point || {x: x + 90, y: y + 60};
-    agent.style.opacity = "1";
-    const animation = agent.animate([
-      {transform: `translate3d(${from.x}px,${from.y}px,0) scale(1)`},
-      {transform: `translate3d(${x}px,${y}px,0) scale(1)`}
-    ], {duration, easing:"cubic-bezier(.2,.75,.2,1)", fill:"forwards"});
-    agent._point = {x,y};
-    return animation.finished.catch(() => {});
+  function move(agent,x,y,duration=400) {
+    const from=agent._point || {x:x+70,y:y+45};
+    agent.style.opacity="1";
+    const animation=agent.animate([
+      {transform:`translate3d(${from.x}px,${from.y}px,0)`},
+      {transform:`translate3d(${x}px,${y}px,0)`}
+    ],{duration,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
+    agent._point={x,y};
+    return animation.finished.catch(()=>{});
   }
 
-  async function click(agent, x, y, id) {
-    if (id !== runId) return;
-    clickFx.style.left = x + "px";
-    clickFx.style.top = y + "px";
-    clickFx.classList.remove("is-clicking");
-    void clickFx.offsetWidth;
+  async function click(agent,x,y,id) {
+    if(id!==runId)return;
+    clickFx.style.left=x+"px"; clickFx.style.top=y+"px";
+    clickFx.classList.remove("is-clicking"); void clickFx.offsetWidth;
     clickFx.classList.add("is-clicking");
-    const press = agent.animate([
+    const animation=agent.animate([
       {transform:`translate3d(${x}px,${y}px,0) scale(1)`},
-      {transform:`translate3d(${x}px,${y}px,0) scale(.78)`},
+      {transform:`translate3d(${x}px,${y}px,0) scale(.72)`},
       {transform:`translate3d(${x}px,${y}px,0) scale(1)`}
-    ], {duration:260, easing:"ease-out"});
-    await press.finished.catch(() => {});
+    ],{duration:260,easing:"ease-out"});
+    await animation.finished.catch(()=>{});
   }
 
-  async function resizeTarget(target, rect, agent, id) {
-    if (id !== runId) return;
-    const left = clamp(rect.left - 5, 5, window.innerWidth - 20);
-    const top = clamp(rect.top - 5, 5, window.innerHeight - 20);
-    const width = clamp(rect.width + 10, 24, window.innerWidth - left - 5);
-    const height = clamp(rect.height + 10, 24, window.innerHeight - top - 5);
-    selection.style.left = left + "px";
-    selection.style.top = top + "px";
-    selection.style.width = "18px";
-    selection.style.height = "18px";
-    selection.classList.add("is-visible");
-    await wait(80);
-    if (id !== runId) return;
-    selection.animate([
-      {width:"18px",height:"18px"},
-      {width:width+"px",height:height+"px"}
-    ], {duration:430,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
-    const corners = [
-      [left + width, top + height],
-      [left, top + height],
-      [left + width, top]
-    ];
-    for (const [x,y] of corners) {
-      if (id !== runId) return;
-      await move(agent, clamp(x-8,4,window.innerWidth-24), clamp(y-8,4,window.innerHeight-24), 240);
-      await click(agent, clamp(x-8,4,window.innerWidth-24), clamp(y-8,4,window.innerHeight-24), id);
-      await wait(90);
+  async function typeText(target,agent,id) {
+    const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT,{
+      acceptNode(node){return node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}
+    });
+    const nodes=[];
+    while(walker.nextNode()) nodes.push({node:walker.currentNode,full:walker.currentNode.nodeValue});
+    if(!nodes.length)return;
+    nodes.forEach(item=>item.node.nodeValue="");
+    typingCaret.style.display="block";
+    const rect=target.getBoundingClientRect();
+    typingCaret.style.left=clamp(rect.left+rect.width*.18,4,innerWidth-12)+"px";
+    typingCaret.style.top=clamp(rect.top+rect.height*.72,4,innerHeight-16)+"px";
+    for(const item of nodes) {
+      for(let i=0;i<item.full.length;i++) {
+        if(id!==runId) {
+          nodes.forEach(rest=>{if(!rest.node.nodeValue)rest.node.nodeValue=rest.full;});
+          typingCaret.style.display="none";
+          return;
+        }
+        item.node.nodeValue=item.full.slice(0,i+1);
+        if(i%2===0) await wait(27);
+      }
     }
-    target.animate([
-      {transform:"scale(.985)", filter:"brightness(1.18)"},
-      {transform:"scale(1.012)", filter:"brightness(1.08)"},
-      {transform:"scale(1)", filter:"none"}
-    ], {duration:420,easing:"ease-out"});
+    typingCaret.style.display="none";
+  }
+
+  async function resizeTarget(target,rect,agent,id) {
+    if(id!==runId)return;
+    const left=clamp(rect.left-5,5,innerWidth-20), top=clamp(rect.top-5,5,innerHeight-20);
+    const width=clamp(rect.width+10,24,innerWidth-left-5), height=clamp(rect.height+10,24,innerHeight-top-5);
+    selection.style.left=left+"px"; selection.style.top=top+"px";
+    selection.style.width="18px"; selection.style.height="18px";
+    selection.classList.add("is-visible");
+    await wait(70); if(id!==runId)return;
+    const grow=selection.animate([{width:"18px",height:"18px"},{width:width+"px",height:height+"px"}],
+      {duration:380,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
+    for(const [x,y] of [[left+width,top+height],[left,top+height],[left+width,top]]) {
+      if(id!==runId)return;
+      const px=clamp(x-8,4,innerWidth-24), py=clamp(y-8,4,innerHeight-24);
+      await move(agent,px,py,210); await click(agent,px,py,id);
+    }
+    await grow.finished.catch(()=>{});
+    if(id!==runId)return;
+    target.animate([{filter:"brightness(1.15)"},{filter:"none"}],{duration:360,easing:"ease-out"});
   }
 
   async function run() {
-    const id = ++runId;
-    if (reduced.matches) return;
+    if(reduced.matches || userHasScrolled)return;
+    const id=++runId;
     root.classList.add("build-enabled");
-    hud.hidden = false;
+    hud.hidden=false;
     selection.classList.remove("is-visible");
-    agents.forEach((agent,index) => {
-      agent.style.opacity = index < 4 ? "1" : "0";
-      agent._point = null;
-      agent.getAnimations().forEach(animation => animation.cancel());
-    });
-    const targets = steps.map(([selector,name]) => {
-      const target = document.querySelector(selector);
-      return target ? {target,name} : null;
-    }).filter(Boolean);
-    const total = targets.length;
-
-    for (let index=0; index<total; index++) {
-      if (id !== runId) return;
-      const {target,name} = targets[index];
-      let rect = target.getBoundingClientRect();
-      if (rect.top < 100 || rect.bottom > window.innerHeight - 100) {
-        target.scrollIntoView({behavior:"smooth",block:"center"});
-        await wait(620);
-        if (id !== runId) return;
-        rect = target.getBoundingClientRect();
+    agents.forEach((agent,index)=>{agent.style.opacity=index<4?"1":"0";agent._point=null;agent.getAnimations().forEach(a=>a.cancel());});
+    const targets=steps.map(([selector,name])=>({selector,name,target:document.querySelector(selector)}))
+      .filter(item=>item.target);
+    let completed=0;
+    for(const item of targets) {
+      if(id!==runId || userHasScrolled)return;
+      const rect=item.target.getBoundingClientRect();
+      // Never auto-scroll the visitor. Only animate elements currently on screen.
+      if(rect.bottom<80 || rect.top>innerHeight-90)continue;
+      const index=completed++;
+      const agent=agents[index%agents.length];
+      const x=clamp(rect.left+rect.width*.18,8,innerWidth-30);
+      const y=clamp(rect.top+rect.height*.2,8,innerHeight-35);
+      label.textContent="DESIGNING / "+item.name;
+      if(state)state.textContent="ACTION "+String(completed).padStart(2,"0")+" / "+String(targets.length).padStart(2,"0");
+      progress.style.transform=`scaleX(${completed/targets.length})`;
+      await move(agent,x,y);
+      if(id!==runId)return;
+      await click(agent,x,y,id);
+      if(typeSelectors.has(item.selector)) {
+        label.textContent="TYPING / "+item.name;
+        await typeText(item.target,agent,id);
       }
-      const x = clamp(rect.left + rect.width * .18, 8, window.innerWidth - 30);
-      const y = clamp(rect.top + rect.height * .22, 8, window.innerHeight - 35);
-      const agent = agents[index % agents.length];
-      label.textContent = "DESIGNING / " + name;
-      state.textContent = "ACTION " + String(index+1).padStart(2,"0") + " / " + String(total).padStart(2,"0");
-      progress.style.transform = `scaleX(${(index+1)/total})`;
-
-      await move(agent, x, y);
-      if (id !== runId) return;
-      await click(agent, x, y, id);
-      await resizeTarget(target, rect, agent, id);
-      if (id !== runId) return;
-      await wait(180);
+      if(id!==runId)return;
+      await resizeTarget(item.target,rect,agent,id);
+      if(id!==runId)return;
+      await wait(120);
       selection.classList.remove("is-visible");
     }
-    if (id !== runId) return;
-    label.textContent = "ADITYAOS / DESIGN PASS COMPLETE";
-    state.textContent = "CLICKED · DRAGGED · RESIZED";
-    agents.forEach(agent => agent.style.opacity = "0");
-    await wait(1300);
-    if (id === runId) stop();
+    if(id!==runId)return;
+    label.textContent=completed?"DESIGN PASS COMPLETE":"SCROLL TO A SECTION, THEN REPLAY";
+    if(state)state.textContent=completed?"TYPED · CLICKED · RESIZED":"READY";
+    agents.forEach(agent=>agent.style.opacity="0");
+    await wait(900);
+    if(id===runId)stop(false);
   }
 
-  function stop() {
+  function stop(hideHud=true) {
     runId++;
     root.classList.remove("build-enabled");
-    agents.forEach(agent => {
-      agent.style.opacity = "0";
-      agent.getAnimations().forEach(animation => animation.cancel());
-    });
+    agents.forEach(agent=>{agent.style.opacity="0";agent.getAnimations().forEach(a=>a.cancel());});
     selection.classList.remove("is-visible");
     clickFx.classList.remove("is-clicking");
-    hud.hidden = true;
+    typingCaret.style.display="none";
+    if(hideHud)hud.hidden=true;
   }
 
-  hud.hidden = true;
-  replay.addEventListener("click", run);
-  skip.addEventListener("click", stop);
-  window.addEventListener("load", () => window.setTimeout(run, 450));
-  reduced.addEventListener?.("change", event => { if (event.matches) stop(); });
+  function takeScrollControl() {
+    if(userHasScrolled)return;
+    userHasScrolled=true;
+    stop();
+    // Disable scroll-triggered reveal motion once the visitor takes over.
+    root.classList.remove("motion-ready");
+    document.querySelectorAll("[data-reveal]").forEach(node=>node.classList.add("is-visible"));
+  }
+
+  hud.hidden=true;
+  replay.addEventListener("click",()=>{if(!userHasScrolled)run();});
+  skip.addEventListener("click",()=>{userHasScrolled=true;stop();});
+  window.addEventListener("wheel",takeScrollControl,{passive:true,once:true});
+  window.addEventListener("touchstart",takeScrollControl,{passive:true,once:true});
+  window.addEventListener("keydown",event=>{
+    if(["ArrowDown","ArrowUp","PageDown","PageUp"," ","Home","End"].includes(event.key))takeScrollControl();
+  });
+  window.addEventListener("scroll",()=>{
+    if(window.scrollY>8)takeScrollControl();
+  },{passive:true,once:true});
+  window.addEventListener("load",()=>window.setTimeout(run,450),{once:true});
+  reduced.addEventListener?.("change",event=>{if(event.matches)stop();});
 })();
