@@ -27,7 +27,7 @@ def compile_plan() -> dict:
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     classes = set()
-    for group in re.findall(r'class=["\\']([^"\\']+)["\\']', html):
+    for group in re.findall("class=['\"]([^'\"]+)['\"]", html):
         classes.update(group.split())
 
     steps = []
@@ -45,7 +45,7 @@ def compile_plan() -> dict:
         if not isinstance(name, str) or not name.strip():
             raise ValueError(f"step {number}: name is required")
 
-        for class_name in re.findall(r"\\.([a-zA-Z_][\\w-]*)", selector):
+        for class_name in re.findall(r"\.([a-zA-Z_][\w-]*)", selector):
             if class_name not in classes:
                 raise ValueError(f"step {number}: .{class_name} is missing from index.html")
 
@@ -53,10 +53,10 @@ def compile_plan() -> dict:
         if type_selector is not None:
             if type_selector not in VALID_TYPE_SELECTORS:
                 raise ValueError(f"step {number}: unsupported typeSelector {type_selector}")
-            if type_selector != ":self" and not re.search(
-                re.escape(selector.split()[-1]) + r"[^}]*", html
+            if type_selector not in {":self", ".eyebrow"} and not re.search(
+                rf"<{re.escape(type_selector)}(?:\s|>)", html
             ):
-                raise ValueError(f"step {number}: invalid type target")
+                raise ValueError(f"step {number}: {type_selector} is missing from index.html")
 
         step = {"selector": selector, "name": name.strip()}
         if type_selector is not None:
@@ -69,7 +69,7 @@ def compile_plan() -> dict:
 
 
 def render(plan: dict) -> str:
-    return json.dumps(plan, ensure_ascii=False, indent=2) + "\\n"
+    return json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
 
 
 def build_dist(compiled: str) -> None:
