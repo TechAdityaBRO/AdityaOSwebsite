@@ -177,7 +177,6 @@ loadReleases();
   ];
   const typeSelectors = new Set([".hero .eyebrow", ".hero h1", ".project-grid h2", ".scope-grid h2", ".security-grid h2", ".release-heading h2", ".development-grid h2"]);
   let runId = 0;
-  let userHasScrolled = false;
   const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
   const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
 
@@ -220,7 +219,7 @@ loadReleases();
     for(const item of nodes) {
       for(let i=0;i<item.full.length;i++) {
         if(id!==runId) {
-          nodes.forEach(rest=>{if(!rest.node.nodeValue)rest.node.nodeValue=rest.full;});
+          nodes.forEach(rest=>{rest.node.nodeValue=rest.full;});
           typingCaret.style.display="none";
           return;
         }
@@ -252,7 +251,7 @@ loadReleases();
   }
 
   async function run() {
-    if(reduced.matches || userHasScrolled)return;
+    if(reduced.matches)return;
     const id=++runId;
     root.classList.add("build-enabled");
     hud.hidden=false;
@@ -262,7 +261,7 @@ loadReleases();
       .filter(item=>item.target);
     let completed=0;
     for(const item of targets) {
-      if(id!==runId || userHasScrolled)return;
+      if(id!==runId)return;
       const rect=item.target.getBoundingClientRect();
       // Never auto-scroll the visitor. Only animate elements currently on screen.
       if(rect.bottom<80 || rect.top>innerHeight-90)continue;
@@ -305,25 +304,23 @@ loadReleases();
   }
 
   function takeScrollControl() {
-    if(userHasScrolled)return;
-    userHasScrolled=true;
-    stop();
-    // Disable scroll-triggered reveal motion once the visitor takes over.
+    if(root.classList.contains("build-enabled")) stop();
+    // Once the visitor starts browsing, remove scroll-triggered entrance effects.
     root.classList.remove("motion-ready");
     document.querySelectorAll("[data-reveal]").forEach(node=>node.classList.add("is-visible"));
   }
 
   hud.hidden=true;
-  replay.addEventListener("click",()=>{if(!userHasScrolled)run();});
-  skip.addEventListener("click",()=>{userHasScrolled=true;stop();});
-  window.addEventListener("wheel",takeScrollControl,{passive:true,once:true});
-  window.addEventListener("touchstart",takeScrollControl,{passive:true,once:true});
+  replay.addEventListener("click",run);
+  skip.addEventListener("click",stop);
+  window.addEventListener("wheel",takeScrollControl,{passive:true});
+  window.addEventListener("touchstart",takeScrollControl,{passive:true});
   window.addEventListener("keydown",event=>{
     if(["ArrowDown","ArrowUp","PageDown","PageUp"," ","Home","End"].includes(event.key))takeScrollControl();
   });
   window.addEventListener("scroll",()=>{
-    if(window.scrollY>8)takeScrollControl();
-  },{passive:true,once:true});
+    if(root.classList.contains("build-enabled")) stop();
+  },{passive:true});
   window.addEventListener("load",()=>window.setTimeout(run,450),{once:true});
   reduced.addEventListener?.("change",event=>{if(event.matches)stop();});
 })();
