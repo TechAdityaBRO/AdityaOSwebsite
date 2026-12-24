@@ -131,44 +131,125 @@ async function loadReleases() {
 loadReleases();
 
 
-// Simulated cursor crew: a one-shot page-assembly intro with a manual replay.
+// Full-page build tour: agents trace real page elements section by section.
 (() => {
   const root = document.documentElement;
+  const stage = document.querySelector(".build-stage");
+  const hud = document.querySelector(".build-hud");
+  const label = document.querySelector(".build-hud-label");
+  const state = document.querySelector(".build-hud-state");
+  const progress = document.querySelector(".build-hud-track i");
   const replay = document.querySelector(".replay-build");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const duration = 5900;
-  let finishTimer;
+  const skip = document.querySelector(".skip-build");
+  const trace = document.querySelector(".build-trace");
+  const agents = [...document.querySelectorAll(".build-agent")];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const steps = [
+    {name:"NAVIGATION",selector:".site-header .header-inner"},
+    {name:"HERO / INTRO",selector:".hero .hero-inner"},
+    {name:"PROJECT / PACKAGES",selector:".project-section .package-row"},
+    {name:"SETTINGS / SCOPE",selector:".scope-section .scope-grid"},
+    {name:"SECURITY BASELINE",selector:".security-section .protection-list"},
+    {name:"RELEASES",selector:".release-section .release-panel"},
+    {name:"DEVELOPMENT",selector:".development-section .development-grid"},
+    {name:"FOOTER",selector:".site-footer .footer-inner"}
+  ];
+  let runId = 0;
+  const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
 
-  function finishBuild() {
-    root.classList.remove("build-enabled");
-    root.classList.add("build-complete");
+  function moveAgent(agent, x, y, duration = 520) {
+    const from = agent.dataset.position ? JSON.parse(agent.dataset.position) : {x:x+90,y:y+65};
+    agent.style.opacity = "1";
+    const animation = agent.animate([
+      {transform:`translate3d(${from.x}px,${from.y}px,0)`},
+      {transform:`translate3d(${x}px,${y}px,0)`}
+    ], {duration,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
+    agent.dataset.position = JSON.stringify({x,y});
+    return animation.finished.catch(() => {});
   }
 
-  function playBuild() {
-    if (reducedMotion.matches) return;
-    window.clearTimeout(finishTimer);
-    root.classList.remove("build-complete", "build-enabled");
-    // Force a style boundary so the CSS choreography can be replayed.
-    void root.offsetWidth;
+  function paint(target) {
+    document.querySelectorAll(".build-current").forEach(node => node.classList.remove("build-current"));
+    target.classList.add("build-current");
+    target.setAttribute("data-build-painted","");
+    const rect = target.getBoundingClientRect();
+    trace.style.left = Math.max(4,rect.left-7)+"px";
+    trace.style.top = Math.max(4,rect.top-7)+"px";
+    trace.style.width = Math.max(0,Math.min(window.innerWidth-8,rect.width+14))+"px";
+    trace.style.height = Math.max(0,Math.min(window.innerHeight-8,rect.height+14))+"px";
+    trace.style.opacity = "1";
+  }
+
+  async function run() {
+    const id = ++runId;
+    if (reduced.matches) return;
     root.classList.add("build-enabled");
-    finishTimer = window.setTimeout(finishBuild, duration);
+    hud.hidden = false;
+    agents.forEach((agent,index) => {
+      agent.style.opacity = index < 4 ? "1" : "0";
+      agent.dataset.position = "";
+    });
+    const targets = [
+      document.querySelector(".site-header .header-inner"),
+      document.querySelector(".hero .eyebrow"),
+      document.querySelector(".hero h1"),
+      document.querySelector(".hero .hero-actions"),
+      document.querySelector(".project-section .project-grid"),
+      ...document.querySelectorAll(".project-section .package-item, .project-section .package-note"),
+      ...document.querySelectorAll(".scope-section .scope-item"),
+      ...document.querySelectorAll(".security-section .protection-list > div"),
+      document.querySelector(".release-section .release-panel"),
+      document.querySelector(".development-section .development-grid"),
+      document.querySelector(".site-footer .footer-inner")
+    ].filter(Boolean);
+    const total = targets.length;
+    for (let index=0; index<total; index++) {
+      if (id !== runId) return;
+      const target = targets[index];
+      const section = target.closest("section") || target.closest("header") || target.closest("footer");
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < 70 || rect.bottom > window.innerHeight-100) {
+          section.scrollIntoView({behavior:"smooth",block:"center"});
+          await wait(520);
+          if (id !== runId) return;
+        }
+      }
+      const rect = target.getBoundingClientRect();
+      const x = Math.max(8,Math.min(window.innerWidth-40,rect.left+Math.min(rect.width*.72,Math.max(30,rect.width-20))));
+      const y = Math.max(8,Math.min(window.innerHeight-42,rect.top+Math.min(rect.height*.58,Math.max(18,rect.height-12))));
+      const agent = agents[index % agents.length];
+      label.textContent = "BUILDING / " + (target.dataset.buildName || target.tagName.toLowerCase());
+      state.textContent = "ELEMENT " + String(index+1).padStart(2,"0") + " / " + String(total).padStart(2,"0");
+      progress.style.transform = `scaleX(${(index+1)/total})`;
+      await moveAgent(agent,x,y,460);
+      paint(target);
+      await wait(360);
+      if (id !== runId) return;
+      target.classList.remove("build-current");
+    }
+    if (id !== runId) return;
+    label.textContent = "ADITYAOS / PAGE COMPLETE";
+    state.textContent = "ALL SECTIONS BUILT";
+    trace.style.opacity = "0";
+    agents.forEach(agent => agent.style.opacity = "0");
+    await wait(1400);
+    if (id === runId) root.classList.remove("build-enabled");
   }
 
-  if (replay && !reducedMotion.matches) {
-    replay.addEventListener("click", playBuild);
-    playBuild();
-    window.addEventListener("keydown", event => {
-      if (event.key.toLowerCase() !== "r" || event.ctrlKey || event.metaKey || event.altKey) return;
-      const target = event.target;
-      if (target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName))) return;
-      playBuild();
-    });
-    reducedMotion.addEventListener?.("change", event => {
-      if (event.matches) {
-        window.clearTimeout(finishTimer);
-        root.classList.remove("build-enabled");
-        root.classList.add("build-complete");
-      }
-    });
+  function stop() {
+    runId++;
+    root.classList.remove("build-enabled");
+    agents.forEach(agent => { agent.style.opacity="0"; agent.getAnimations().forEach(animation=>animation.cancel()); });
+    trace.style.opacity="0";
+    hud.hidden = true;
+  }
+
+  if (stage && hud && replay && skip && !reduced.matches) {
+    hud.hidden = true;
+    replay.addEventListener("click",run);
+    skip.addEventListener("click",stop);
+    window.addEventListener("load",()=>window.setTimeout(run,350));
+    reduced.addEventListener?.("change",event=>{if(event.matches) stop();});
   }
 })();
