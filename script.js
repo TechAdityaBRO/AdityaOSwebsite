@@ -131,7 +131,7 @@ async function loadReleases() {
 loadReleases();
 
 
-// Full-page build tour: agents trace real page elements section by section.
+// Interactive-looking design crew: cursor moves, clicks, drags and resizes each target.
 (() => {
   const root = document.documentElement;
   const stage = document.querySelector(".build-stage");
@@ -144,40 +144,97 @@ loadReleases();
   const trace = document.querySelector(".build-trace");
   const agents = [...document.querySelectorAll(".build-agent")];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!stage || !hud || !trace || !agents.length || !replay || !skip) return;
+
+  const selection = document.createElement("span");
+  selection.className = "build-selection";
+  selection.setAttribute("aria-hidden", "true");
+  selection.innerHTML = "<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>";
+  const clickFx = document.createElement("span");
+  clickFx.className = "build-click";
+  clickFx.setAttribute("aria-hidden", "true");
+  stage.append(selection, clickFx);
+
   const steps = [
-    {name:"NAVIGATION",selector:".site-header .header-inner"},
-    {name:"HERO / INTRO",selector:".hero .hero-inner"},
-    {name:"PROJECT / PACKAGES",selector:".project-section .package-row"},
-    {name:"SETTINGS / SCOPE",selector:".scope-section .scope-grid"},
-    {name:"SECURITY BASELINE",selector:".security-section .protection-list"},
-    {name:"RELEASES",selector:".release-section .release-panel"},
-    {name:"DEVELOPMENT",selector:".development-section .development-grid"},
-    {name:"FOOTER",selector:".site-footer .footer-inner"}
+    [".site-header .header-inner", "LAYOUT / NAVIGATION"],
+    [".hero .eyebrow", "TYPE / PROJECT LABEL"],
+    [".hero h1", "TYPE / HEADLINE"],
+    [".hero .hero-actions", "INTERACTION / ACTIONS"],
+    [".hero .hero-facts", "DETAIL / PROJECT FACTS"],
+    [".project-grid", "LAYOUT / PROJECT INTRO"],
+    [".package-row", "COMPONENTS / INSTALLERS"],
+    [".scope-grid", "LAYOUT / SETTINGS"],
+    [".scope-list", "COMPONENTS / PREFERENCES"],
+    [".security-grid", "SYSTEMS / SECURITY"],
+    [".protection-list", "DETAIL / SAFEGUARDS"],
+    [".release-heading", "TYPE / RELEASES"],
+    [".release-panel", "COMPONENTS / RELEASE PANEL"],
+    [".development-grid", "LAYOUT / DEVELOPMENT"],
+    [".site-footer .footer-inner", "DETAIL / FOOTER"]
   ];
   let runId = 0;
   const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
-  function moveAgent(agent, x, y, duration = 520) {
-    const from = agent.dataset.position ? JSON.parse(agent.dataset.position) : {x:x+90,y:y+65};
+  function move(agent, x, y, duration = 430) {
+    const from = agent._point || {x: x + 90, y: y + 60};
     agent.style.opacity = "1";
     const animation = agent.animate([
-      {transform:`translate3d(${from.x}px,${from.y}px,0)`},
-      {transform:`translate3d(${x}px,${y}px,0)`}
-    ], {duration,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
-    agent.dataset.position = JSON.stringify({x,y});
+      {transform: `translate3d(${from.x}px,${from.y}px,0) scale(1)`},
+      {transform: `translate3d(${x}px,${y}px,0) scale(1)`}
+    ], {duration, easing:"cubic-bezier(.2,.75,.2,1)", fill:"forwards"});
+    agent._point = {x,y};
     return animation.finished.catch(() => {});
   }
 
-  function paint(target) {
-    document.querySelectorAll(".build-current").forEach(node => node.classList.remove("build-current"));
-    target.classList.add("build-current");
-    target.setAttribute("data-build-painted","");
-    const rect = target.getBoundingClientRect();
-    trace.style.left = Math.max(4,rect.left-7)+"px";
-    trace.style.top = Math.max(4,rect.top-7)+"px";
-    trace.style.width = Math.max(0,Math.min(window.innerWidth-8,rect.width+14))+"px";
-    trace.style.height = Math.max(0,Math.min(window.innerHeight-8,rect.height+14))+"px";
-    trace.style.opacity = "1";
+  async function click(agent, x, y, id) {
+    if (id !== runId) return;
+    clickFx.style.left = x + "px";
+    clickFx.style.top = y + "px";
+    clickFx.classList.remove("is-clicking");
+    void clickFx.offsetWidth;
+    clickFx.classList.add("is-clicking");
+    const press = agent.animate([
+      {transform:`translate3d(${x}px,${y}px,0) scale(1)`},
+      {transform:`translate3d(${x}px,${y}px,0) scale(.78)`},
+      {transform:`translate3d(${x}px,${y}px,0) scale(1)`}
+    ], {duration:260, easing:"ease-out"});
+    await press.finished.catch(() => {});
+  }
+
+  async function resizeTarget(target, rect, agent, id) {
+    if (id !== runId) return;
+    const left = clamp(rect.left - 5, 5, window.innerWidth - 20);
+    const top = clamp(rect.top - 5, 5, window.innerHeight - 20);
+    const width = clamp(rect.width + 10, 24, window.innerWidth - left - 5);
+    const height = clamp(rect.height + 10, 24, window.innerHeight - top - 5);
+    selection.style.left = left + "px";
+    selection.style.top = top + "px";
+    selection.style.width = "18px";
+    selection.style.height = "18px";
+    selection.classList.add("is-visible");
+    await wait(80);
+    if (id !== runId) return;
+    selection.animate([
+      {width:"18px",height:"18px"},
+      {width:width+"px",height:height+"px"}
+    ], {duration:430,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
+    const corners = [
+      [left + width, top + height],
+      [left, top + height],
+      [left + width, top]
+    ];
+    for (const [x,y] of corners) {
+      if (id !== runId) return;
+      await move(agent, clamp(x-8,4,window.innerWidth-24), clamp(y-8,4,window.innerHeight-24), 240);
+      await click(agent, clamp(x-8,4,window.innerWidth-24), clamp(y-8,4,window.innerHeight-24), id);
+      await wait(90);
+    }
+    target.animate([
+      {transform:"scale(.985)", filter:"brightness(1.18)"},
+      {transform:"scale(1.012)", filter:"brightness(1.08)"},
+      {transform:"scale(1)", filter:"none"}
+    ], {duration:420,easing:"ease-out"});
   }
 
   async function run() {
@@ -185,68 +242,66 @@ loadReleases();
     if (reduced.matches) return;
     root.classList.add("build-enabled");
     hud.hidden = false;
+    selection.classList.remove("is-visible");
     agents.forEach((agent,index) => {
       agent.style.opacity = index < 4 ? "1" : "0";
-      agent.dataset.position = "";
+      agent._point = null;
+      agent.getAnimations().forEach(animation => animation.cancel());
     });
-    const targets = [
-      document.querySelector(".site-header .header-inner"),
-      document.querySelector(".hero .eyebrow"),
-      document.querySelector(".hero h1"),
-      document.querySelector(".hero .hero-actions"),
-      document.querySelector(".project-section .project-grid"),
-      ...document.querySelectorAll(".project-section .package-item, .project-section .package-note"),
-      ...document.querySelectorAll(".scope-section .scope-item"),
-      ...document.querySelectorAll(".security-section .protection-list > div"),
-      document.querySelector(".release-section .release-panel"),
-      document.querySelector(".development-section .development-grid"),
-      document.querySelector(".site-footer .footer-inner")
-    ].filter(Boolean);
+    const targets = steps.map(([selector,name]) => {
+      const target = document.querySelector(selector);
+      return target ? {target,name} : null;
+    }).filter(Boolean);
     const total = targets.length;
+
     for (let index=0; index<total; index++) {
       if (id !== runId) return;
-      const target = targets[index];
-      const rectBefore = target.getBoundingClientRect();
-      if (rectBefore.top < 76 || rectBefore.bottom > window.innerHeight-90) {
+      const {target,name} = targets[index];
+      let rect = target.getBoundingClientRect();
+      if (rect.top < 100 || rect.bottom > window.innerHeight - 100) {
         target.scrollIntoView({behavior:"smooth",block:"center"});
-        await wait(520);
+        await wait(620);
         if (id !== runId) return;
+        rect = target.getBoundingClientRect();
       }
-      const rect = target.getBoundingClientRect();
-      const x = Math.max(8,Math.min(window.innerWidth-40,rect.left+Math.min(rect.width*.72,Math.max(30,rect.width-20))));
-      const y = Math.max(8,Math.min(window.innerHeight-42,rect.top+Math.min(rect.height*.58,Math.max(18,rect.height-12))));
+      const x = clamp(rect.left + rect.width * .18, 8, window.innerWidth - 30);
+      const y = clamp(rect.top + rect.height * .22, 8, window.innerHeight - 35);
       const agent = agents[index % agents.length];
-      label.textContent = "BUILDING / " + (target.dataset.buildName || target.tagName.toLowerCase());
-      state.textContent = "ELEMENT " + String(index+1).padStart(2,"0") + " / " + String(total).padStart(2,"0");
+      label.textContent = "DESIGNING / " + name;
+      state.textContent = "ACTION " + String(index+1).padStart(2,"0") + " / " + String(total).padStart(2,"0");
       progress.style.transform = `scaleX(${(index+1)/total})`;
-      await moveAgent(agent,x,y,460);
-      paint(target);
-      await wait(360);
+
+      await move(agent, x, y);
       if (id !== runId) return;
-      target.classList.remove("build-current");
+      await click(agent, x, y, id);
+      await resizeTarget(target, rect, agent, id);
+      if (id !== runId) return;
+      await wait(180);
+      selection.classList.remove("is-visible");
     }
     if (id !== runId) return;
-    label.textContent = "ADITYAOS / PAGE COMPLETE";
-    state.textContent = "ALL SECTIONS BUILT";
-    trace.style.opacity = "0";
+    label.textContent = "ADITYAOS / DESIGN PASS COMPLETE";
+    state.textContent = "CLICKED · DRAGGED · RESIZED";
     agents.forEach(agent => agent.style.opacity = "0");
-    await wait(1400);
-    if (id === runId) root.classList.remove("build-enabled");
+    await wait(1300);
+    if (id === runId) stop();
   }
 
   function stop() {
     runId++;
     root.classList.remove("build-enabled");
-    agents.forEach(agent => { agent.style.opacity="0"; agent.getAnimations().forEach(animation=>animation.cancel()); });
-    trace.style.opacity="0";
+    agents.forEach(agent => {
+      agent.style.opacity = "0";
+      agent.getAnimations().forEach(animation => animation.cancel());
+    });
+    selection.classList.remove("is-visible");
+    clickFx.classList.remove("is-clicking");
     hud.hidden = true;
   }
 
-  if (stage && hud && replay && skip && !reduced.matches) {
-    hud.hidden = true;
-    replay.addEventListener("click",run);
-    skip.addEventListener("click",stop);
-    window.addEventListener("load",()=>window.setTimeout(run,350));
-    reduced.addEventListener?.("change",event=>{if(event.matches) stop();});
-  }
+  hud.hidden = true;
+  replay.addEventListener("click", run);
+  skip.addEventListener("click", stop);
+  window.addEventListener("load", () => window.setTimeout(run, 450));
+  reduced.addEventListener?.("change", event => { if (event.matches) stop(); });
 })();
