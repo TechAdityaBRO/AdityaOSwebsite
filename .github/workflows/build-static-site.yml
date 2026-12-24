@@ -1,0 +1,32 @@
+name: Build static website
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and validate the design crew
+        run: |
+          python tools/build.py --check
+          python tools/build.py --build
+      - name: Check JavaScript syntax
+        run: node --check script.js
+      - name: Upload static site
+        uses: actions/upload-artifact@v4
+        with:
+          name: adityaos-static-site
+          path: dist/
+          if-no-files-found: error

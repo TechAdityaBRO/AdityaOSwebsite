@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "selector": ".site-header .header-inner",
+      "name": "LAYOUT / NAVIGATION"
+    },
+    {
+      "selector": ".hero .eyebrow",
+      "name": "TYPE / PROJECT LABEL",
+      "typeSelector": ":self"
+    },
+    {
+      "selector": ".hero h1",
+      "name": "TYPE / HEADLINE",
+      "typeSelector": ":self"
+    },
+    {
+      "selector": ".hero .hero-actions",
+      "name": "INTERACTION / ACTIONS"
+    },
+    {
+      "selector": ".hero .hero-facts",
+      "name": "DETAIL / PROJECT FACTS"
+    },
+    {
+      "selector": ".project-grid",
+      "name": "LAYOUT / PROJECT INTRO",
+      "typeSelector": "h2"
+    },
+    {
+      "selector": ".package-row",
+      "name": "COMPONENTS / INSTALLERS"
+    },
+    {
+      "selector": ".scope-grid",
+      "name": "LAYOUT / SETTINGS",
+      "typeSelector": "h2"
+    },
+    {
+      "selector": ".scope-list",
+      "name": "COMPONENTS / PREFERENCES"
+    },
+    {
+      "selector": ".security-grid",
+      "name": "SYSTEMS / SECURITY",
+      "typeSelector": "h2"
+    },
+    {
+      "selector": ".protection-list",
+      "name": "DETAIL / SAFEGUARDS"
+    },
+    {
+      "selector": ".release-heading",
+      "name": "TYPE / RELEASES",
+      "typeSelector": "h2"
+    },
+    {
+      "selector": ".release-panel",
+      "name": "COMPONENTS / RELEASE PANEL"
+    },
+    {
+      "selector": ".development-grid",
+      "name": "LAYOUT / DEVELOPMENT",
+      "typeSelector": "h2"
+    },
+    {
+      "selector": ".site-footer .footer-inner",
+      "name": "DETAIL / FOOTER"
+    }
+  ]
+}

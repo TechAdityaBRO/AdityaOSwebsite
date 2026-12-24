@@ -158,24 +158,26 @@ loadReleases();
   typingCaret.setAttribute("aria-hidden", "true");
   stage.append(selection, clickFx, typingCaret);
 
-  const steps = [
-    [".site-header .header-inner", "LAYOUT / NAVIGATION"],
-    [".hero .eyebrow", "TYPE / PROJECT LABEL"],
-    [".hero h1", "TYPE / HEADLINE"],
-    [".hero .hero-actions", "INTERACTION / ACTIONS"],
-    [".hero .hero-facts", "DETAIL / PROJECT FACTS"],
-    [".project-grid", "LAYOUT / PROJECT INTRO"],
-    [".package-row", "COMPONENTS / INSTALLERS"],
-    [".scope-grid", "LAYOUT / SETTINGS"],
-    [".scope-list", "COMPONENTS / PREFERENCES"],
-    [".security-grid", "SYSTEMS / SECURITY"],
-    [".protection-list", "DETAIL / SAFEGUARDS"],
-    [".release-heading", "TYPE / RELEASES"],
-    [".release-panel", "COMPONENTS / RELEASE PANEL"],
-    [".development-grid", "LAYOUT / DEVELOPMENT"],
-    [".site-footer .footer-inner", "DETAIL / FOOTER"]
-  ];
-  const typeSelectors = new Set([".hero .eyebrow", ".hero h1", ".project-grid h2", ".scope-grid h2", ".security-grid h2", ".release-heading h2", ".development-grid h2"]);
+  let steps = [];
+  let planReady = false;
+  let pageLoaded = false;
+  fetch("/assets/crew-plan.json", { headers: { Accept: "application/json" } })
+    .then(response => {
+      if (!response.ok) throw new Error("Design plan unavailable");
+      return response.json();
+    })
+    .then(plan => {
+      if (!Array.isArray(plan.steps) || !plan.steps.length) throw new Error("Invalid design plan");
+      steps = plan.steps;
+      planReady = true;
+      replay.disabled = false;
+      if (pageLoaded) window.setTimeout(run, 450);
+    })
+    .catch(() => {
+      label.textContent = "DESIGN PLAN UNAVAILABLE";
+      if (state) state.textContent = "REPLAY DISABLED";
+      replay.disabled = true;
+    });
   let runId = 0;
   const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
   const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
@@ -238,26 +240,37 @@ loadReleases();
     selection.style.width="18px"; selection.style.height="18px";
     selection.classList.add("is-visible");
     await wait(70); if(id!==runId)return;
+    const startX=clamp(left-8,4,innerWidth-24), startY=clamp(top-8,4,innerHeight-24);
+    const endX=clamp(left+width-8,4,innerWidth-24), endY=clamp(top+height-8,4,innerHeight-24);
+    await move(agent,startX,startY,180);
+    if(id!==runId)return;
+    // Simulate a held pointer dragging the lower-right resize handle.
+    const drag=agent.animate([
+      {transform:`translate3d(${startX}px,${startY}px,0) scale(1)`},
+      {transform:`translate3d(${endX}px,${endY}px,0) scale(.78)`},
+      {transform:`translate3d(${endX}px,${endY}px,0) scale(1)`}
+    ],{duration:420,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
     const grow=selection.animate([{width:"18px",height:"18px"},{width:width+"px",height:height+"px"}],
-      {duration:380,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
-    for(const [x,y] of [[left+width,top+height],[left,top+height],[left+width,top]]) {
+      {duration:420,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
+    await Promise.all([drag.finished.catch(()=>{}),grow.finished.catch(()=>{})]);
+    if(id!==runId)return;
+    await click(agent,endX,endY,id);
+    for(const [x,y] of [[left,top+height],[left+width,top]]) {
       if(id!==runId)return;
       const px=clamp(x-8,4,innerWidth-24), py=clamp(y-8,4,innerHeight-24);
       await move(agent,px,py,210); await click(agent,px,py,id);
     }
-    await grow.finished.catch(()=>{});
-    if(id!==runId)return;
     target.animate([{filter:"brightness(1.15)"},{filter:"none"}],{duration:360,easing:"ease-out"});
   }
 
   async function run() {
-    if(reduced.matches)return;
+    if(reduced.matches || !planReady)return;
     const id=++runId;
     root.classList.add("build-enabled");
     hud.hidden=false;
     selection.classList.remove("is-visible");
     agents.forEach((agent,index)=>{agent.style.opacity=index<4?"1":"0";agent._point=null;agent.getAnimations().forEach(a=>a.cancel());});
-    const targets=steps.map(([selector,name])=>({selector,name,target:document.querySelector(selector)}))
+    const targets=steps.map(step=>({...step,target:document.querySelector(step.selector)}))
       .filter(item=>item.target);
     let completed=0;
     for(const item of targets) {
@@ -275,9 +288,11 @@ loadReleases();
       await move(agent,x,y);
       if(id!==runId)return;
       await click(agent,x,y,id);
-      if(typeSelectors.has(item.selector)) {
+      const typeTarget = item.typeSelector === ":self" ? item.target :
+        (item.typeSelector ? item.target.querySelector(item.typeSelector) : null);
+      if(typeTarget) {
         label.textContent="TYPING / "+item.name;
-        await typeText(item.target,agent,id);
+        await typeText(typeTarget,agent,id);
       }
       if(id!==runId)return;
       await resizeTarget(item.target,rect,agent,id);
@@ -311,6 +326,7 @@ loadReleases();
   }
 
   hud.hidden=true;
+  replay.disabled = true;
   replay.addEventListener("click",run);
   skip.addEventListener("click",stop);
   window.addEventListener("wheel",takeScrollControl,{passive:true});
@@ -321,6 +337,6 @@ loadReleases();
   window.addEventListener("scroll",()=>{
     if(root.classList.contains("build-enabled")) stop();
   },{passive:true});
-  window.addEventListener("load",()=>window.setTimeout(run,450),{once:true});
+  window.addEventListener("load",()=>{pageLoaded=true;if(planReady)window.setTimeout(run,450);},{once:true});
   reduced.addEventListener?.("change",event=>{if(event.matches)stop();});
 })();
