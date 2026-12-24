@@ -318,3 +318,17 @@ button { font: inherit; }
 @media(prefers-reduced-motion:reduce) {
   .build-selection,.build-click {display:none!important}
 }
+
+
+/* Typewriter cursor and predictable visitor-controlled scrolling. */
+.build-typing-caret {
+  display:none; position:fixed; z-index:94; width:2px; height:1.1em;
+  background:#98ff38; box-shadow:0 0 9px #98ff3880; pointer-events:none;
+  animation:build-caret-blink .72s steps(2,start) infinite;
+}
+@keyframes build-caret-blink { to { opacity:0; } }
+.build-enabled .build-hud-track i { transition:transform .25s ease; animation:none; }
+html:not(.build-enabled) .build-stage { opacity:0!important; }
+@media(prefers-reduced-motion:reduce) {
+  .build-typing-caret {display:none!important;animation:none}
+}
