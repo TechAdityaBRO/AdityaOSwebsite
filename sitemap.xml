@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://adityaos.runs-on.dev/</loc></url>
+  <url><loc>https://adityaos.runs-on.dev/compare/</loc></url>
+  <url><loc>https://adityaos.runs-on.dev/download/</loc></url>
+  <url><loc>https://adityaos.runs-on.dev/security/</loc></url>
+  <url><loc>https://adityaos.runs-on.dev/roadmap/</loc></url>
+  <url><loc>https://adityaos.runs-on.dev/about/</loc></url>
 </urlset>
