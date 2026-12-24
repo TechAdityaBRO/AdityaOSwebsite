@@ -158,24 +158,26 @@ loadReleases();
   typingCaret.setAttribute("aria-hidden", "true");
   stage.append(selection, clickFx, typingCaret);
 
-  const steps = [
-    [".site-header .header-inner", "LAYOUT / NAVIGATION"],
-    [".hero .eyebrow", "TYPE / PROJECT LABEL"],
-    [".hero h1", "TYPE / HEADLINE"],
-    [".hero .hero-actions", "INTERACTION / ACTIONS"],
-    [".hero .hero-facts", "DETAIL / PROJECT FACTS"],
-    [".project-grid", "LAYOUT / PROJECT INTRO"],
-    [".package-row", "COMPONENTS / INSTALLERS"],
-    [".scope-grid", "LAYOUT / SETTINGS"],
-    [".scope-list", "COMPONENTS / PREFERENCES"],
-    [".security-grid", "SYSTEMS / SECURITY"],
-    [".protection-list", "DETAIL / SAFEGUARDS"],
-    [".release-heading", "TYPE / RELEASES"],
-    [".release-panel", "COMPONENTS / RELEASE PANEL"],
-    [".development-grid", "LAYOUT / DEVELOPMENT"],
-    [".site-footer .footer-inner", "DETAIL / FOOTER"]
-  ];
-  const typeSelectors = new Set([".hero .eyebrow", ".hero h1", ".project-grid h2", ".scope-grid h2", ".security-grid h2", ".release-heading h2", ".development-grid h2"]);
+  let steps = [];
+  let planReady = false;
+  let pageLoaded = false;
+  fetch("/assets/crew-plan.json", { headers: { Accept: "application/json" } })
+    .then(response => {
+      if (!response.ok) throw new Error("Design plan unavailable");
+      return response.json();
+    })
+    .then(plan => {
+      if (!Array.isArray(plan.steps) || !plan.steps.length) throw new Error("Invalid design plan");
+      steps = plan.steps;
+      planReady = true;
+      replay.disabled = false;
+      if (pageLoaded) window.setTimeout(run, 450);
+    })
+    .catch(() => {
+      label.textContent = "DESIGN PLAN UNAVAILABLE";
+      if (state) state.textContent = "REPLAY DISABLED";
+      replay.disabled = true;
+    });
   let runId = 0;
   const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
   const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
@@ -251,7 +253,7 @@ loadReleases();
   }
 
   async function run() {
-    if(reduced.matches)return;
+    if(reduced.matches || !planReady)return;
     const id=++runId;
     root.classList.add("build-enabled");
     hud.hidden=false;
@@ -275,9 +277,11 @@ loadReleases();
       await move(agent,x,y);
       if(id!==runId)return;
       await click(agent,x,y,id);
-      if(typeSelectors.has(item.selector)) {
+      const typeTarget = item.typeSelector === ":self" ? item.target :
+        (item.typeSelector ? item.target.querySelector(item.typeSelector) : null);
+      if(typeTarget) {
         label.textContent="TYPING / "+item.name;
-        await typeText(item.target,agent,id);
+        await typeText(typeTarget,agent,id);
       }
       if(id!==runId)return;
       await resizeTarget(item.target,rect,agent,id);
@@ -311,6 +315,7 @@ loadReleases();
   }
 
   hud.hidden=true;
+  replay.disabled = true;
   replay.addEventListener("click",run);
   skip.addEventListener("click",stop);
   window.addEventListener("wheel",takeScrollControl,{passive:true});
@@ -321,6 +326,6 @@ loadReleases();
   window.addEventListener("scroll",()=>{
     if(root.classList.contains("build-enabled")) stop();
   },{passive:true});
-  window.addEventListener("load",()=>window.setTimeout(run,450),{once:true});
+  window.addEventListener("load",()=>{pageLoaded=true;if(planReady)window.setTimeout(run,450);},{once:true});
   reduced.addEventListener?.("change",event=>{if(event.matches)stop();});
 })();
