@@ -28,3 +28,11 @@
 
 ## Wallpaper
 The supplied Pinterest short link could not be resolved by Firecrawl or the available page fetcher during this update. Do not point CSS at the Pinterest HTML redirect. Add the original wallpaper image to `assets/` and reference it in the desktop hero after the user supplies the image file or a direct image URL.
+
+
+## Motion reference and implementation
+- Reference page: https://techaditya.indevs.in/brogang
+- Firecrawl capture (2026-12-24) exposed a sticky canvas hero, scroll-led manifesto reveals, a horizontally pinned project track, animated title lettering and a scroll progress indicator in the page markup. The captured screenshot URL was returned, but pixel-level screenshot inspection was not available in this pass; exact visual timing and mobile behavior are therefore not claimed.
+- AdityaOS adapts the lightweight parts: IntersectionObserver reveal-ins, staggered section entrances, a top reading-progress line, a subtle ambient hero glow, and small hover feedback on interactive cards and links.
+- No external animation library, canvas sequence, audio, or horizontal-scroll takeover is added. Native browser APIs keep the page lightweight and usable on phones.
+- All reveal effects are disabled when the visitor requests reduced motion. Content remains visible if IntersectionObserver is unavailable.
