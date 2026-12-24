@@ -206,14 +206,11 @@ loadReleases();
     for (let index=0; index<total; index++) {
       if (id !== runId) return;
       const target = targets[index];
-      const section = target.closest("section") || target.closest("header") || target.closest("footer");
-      if (section) {
-        const rect = section.getBoundingClientRect();
-        if (rect.top < 70 || rect.bottom > window.innerHeight-100) {
-          section.scrollIntoView({behavior:"smooth",block:"center"});
-          await wait(520);
-          if (id !== runId) return;
-        }
+      const rectBefore = target.getBoundingClientRect();
+      if (rectBefore.top < 76 || rectBefore.bottom > window.innerHeight-90) {
+        target.scrollIntoView({behavior:"smooth",block:"center"});
+        await wait(520);
+        if (id !== runId) return;
       }
       const rect = target.getBoundingClientRect();
       const x = Math.max(8,Math.min(window.innerWidth-40,rect.left+Math.min(rect.width*.72,Math.max(30,rect.width-20))));
