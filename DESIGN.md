@@ -36,3 +36,11 @@ The supplied Pinterest short link could not be resolved by Firecrawl or the avai
 - AdityaOS adapts the lightweight parts: IntersectionObserver reveal-ins, staggered section entrances, a top reading-progress line, a subtle ambient hero glow, and small hover feedback on interactive cards and links.
 - No external animation library, canvas sequence, audio, or horizontal-scroll takeover is added. Native browser APIs keep the page lightweight and usable on phones.
 - All reveal effects are disabled when the visitor requests reduced motion. Content remains visible if IntersectionObserver is unavailable.
+
+
+## Cursor-built intro
+- Reference: https://ravi-paribrajak.vercel.app/ (captured with Firecrawl on 2026-12-24).
+- The reference markup exposes a multi-agent cursor layer, role labels, a progress HUD, and replay controls. The screenshot was not pixel-inspected, so exact path timing and visual styling are not claimed.
+- AdityaOS uses six original CSS-animated cursor agents to choreograph the hero's assembly: layout, type, motion, systems, detail and release. Hero content appears in sequence and a compact progress indicator tracks the intro.
+- The sequence plays once on page load, can be replayed with the hero control or the R key, and is decorative only. It does not control the real pointer, intercept clicks, or block navigation.
+- The intro is disabled for visitors who request reduced motion; mobile uses fewer visible agents. No external animation library or audio is used.
