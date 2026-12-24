@@ -21,6 +21,55 @@ if (menuButton && navigation) {
 const year = document.querySelector("#year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const revealSelector = [
+  ".hero .eyebrow", ".hero h1", ".hero-lede", ".hero-actions", ".hero-facts",
+  ".section-topline", ".project-grid > *", ".package-item", ".package-note",
+  ".scope-grid > *", ".scope-item", ".security-grid > *", ".release-heading > *",
+  ".release-panel", ".development-grid > *", ".footer-inner > *"
+].join(",");
+
+let revealObserver = null;
+function addRevealMotion(root = document) {
+  if (motionQuery.matches || !("IntersectionObserver" in window)) return;
+  const nodes = root.querySelectorAll(revealSelector + ", .release-entry");
+  nodes.forEach((node, index) => {
+    if (node.hasAttribute("data-reveal")) return;
+    node.setAttribute("data-reveal", "");
+    const siblings = node.parentElement ? Array.from(node.parentElement.children) : [];
+    const siblingIndex = Math.max(0, siblings.indexOf(node));
+    node.style.setProperty("--reveal-delay", Math.min(siblingIndex * 85, 340) + "ms");
+    revealObserver.observe(node);
+  });
+}
+
+if (!motionQuery.matches && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("motion-ready");
+  revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+  addRevealMotion();
+}
+
+let progressFrame = 0;
+function updateScrollProgress() {
+  if (progressFrame) return;
+  progressFrame = window.requestAnimationFrame(() => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+    document.documentElement.style.setProperty("--scroll-progress", String(Math.min(1, Math.max(0, progress))));
+    progressFrame = 0;
+  });
+}
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress, { passive: true });
+updateScrollProgress();
+
 const releaseList = document.querySelector("#release-list");
 const releasesUrl = "https://api.github.com/repos/TechAdityaBRO/AdityaOS/releases?per_page=8";
 
@@ -73,6 +122,7 @@ async function loadReleases() {
         <div class="release-actions">${downloads}${checksumLinks}<a class="release-notes" href="${escapeHtml(release.html_url)}" target="_blank" rel="noreferrer">Release notes ↗</a></div>
       </article>`;
     }).join("");
+    if (revealObserver) addRevealMotion(releaseList);
   } catch {
     renderEmpty("Release feed unavailable", "GitHub could not be reached right now. You can still open the official release page.", true);
   }
