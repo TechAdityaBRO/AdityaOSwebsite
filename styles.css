@@ -279,3 +279,42 @@ button { font: inherit; }
  .build-agent i { font-size:7px; }
 }
 @media(prefers-reduced-motion:reduce) { .build-stage,.build-hud {display:none!important} }
+
+
+/* Visible editor handles and click feedback for the cursor design pass. */
+.build-stage { z-index: 90; }
+.build-agent { z-index: 92; }
+.build-trace { display:none; }
+.build-selection {
+  position:fixed; z-index:91; display:none; pointer-events:none;
+  border:1px solid #98ff38; background:#98ff3808;
+  box-shadow:0 0 0 1px #98ff3820,0 0 24px #98ff3825;
+  transform-origin:top left;
+}
+.build-selection.is-visible { display:block; }
+.build-selection i {
+  position:absolute; width:8px; height:8px; background:#101010;
+  border:1px solid #98ff38; box-shadow:0 0 8px #98ff3870;
+}
+.build-selection i:nth-child(1){left:-4px;top:-4px}
+.build-selection i:nth-child(2){left:50%;top:-4px;transform:translateX(-50%)}
+.build-selection i:nth-child(3){right:-4px;top:-4px}
+.build-selection i:nth-child(4){right:-4px;top:50%;transform:translateY(-50%)}
+.build-selection i:nth-child(5){right:-4px;bottom:-4px}
+.build-selection i:nth-child(6){left:50%;bottom:-4px;transform:translateX(-50%)}
+.build-selection i:nth-child(7){left:-4px;bottom:-4px}
+.build-selection i:nth-child(8){left:-4px;top:50%;transform:translateY(-50%)}
+.build-click {
+  position:fixed; z-index:93; width:12px; height:12px; margin:-6px 0 0 -6px;
+  border:1px solid #fff; border-radius:50%; opacity:0; pointer-events:none;
+}
+.build-click.is-clicking { animation:build-click-pulse .42s ease-out; }
+@keyframes build-click-pulse {
+  0% {opacity:1;transform:scale(.4);box-shadow:0 0 0 0 #98ff3880}
+  65% {opacity:.9;transform:scale(2.2);box-shadow:0 0 0 9px #98ff3800}
+  100% {opacity:0;transform:scale(2.8)}
+}
+.build-enabled .build-hud-track i { transition:transform .2s ease; animation:none; }
+@media(prefers-reduced-motion:reduce) {
+  .build-selection,.build-click {display:none!important}
+}
