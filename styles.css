@@ -168,3 +168,86 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* Motion system inspired by BroGang's scroll-led storytelling, adapted for AdityaOS. */
+.site-header { position: sticky; }
+.site-header::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: min(58vw, 760px);
+  aspect-ratio: 1;
+  right: -18%;
+  top: 4%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .16;
+  background: radial-gradient(circle, #4d7cff 0%, #4d7cff22 35%, transparent 68%);
+  filter: blur(18px);
+  animation: hero-ambient 18s ease-in-out infinite alternate;
+}
+@keyframes hero-ambient {
+  from { transform: translate3d(0, 0, 0) scale(.94); }
+  to { transform: translate3d(-7%, 5%, 0) scale(1.08); }
+}
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity .7s cubic-bezier(.2,.7,.2,1),
+    transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.package-item, .package-note, .release-entry {
+  transition: border-color .22s ease, background-color .22s ease, transform .22s ease;
+}
+.package-item:hover, .package-note:hover {
+  transform: translateY(-4px);
+  background-color: #0c0c0c;
+}
+.scope-item { transition: padding-left .2s ease, border-color .2s ease; }
+.scope-item:hover { padding-left: 7px; border-color: #555; }
+.button, .inline-link, .dev-links a, .release-download, .release-checksum, .release-notes {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.button:hover, .release-download:hover, .release-checksum:hover, .release-notes:hover {
+  transform: translateY(-2px);
+}
+.inline-link span, .dev-links a span, .button span {
+  display: inline-block;
+  transition: transform .2s ease;
+}
+.inline-link:hover span, .dev-links a:hover span, .button:hover span {
+  transform: translate(2px, -2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::after { animation: none; }
+  .motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+  .package-item, .package-note, .scope-item, .button, .inline-link,
+  .dev-links a, .release-download, .release-checksum, .release-notes {
+    transition: none;
+  }
+}
