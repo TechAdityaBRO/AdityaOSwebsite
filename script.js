@@ -147,10 +147,10 @@ async function loadDownloadPage() {
     }
     const renderAssets = release => {
       const assets = Array.isArray(release.assets) ? release.assets : [];
-      const installers = assets.filter(asset => /\\.(exe|msi)$/i.test(asset.name));
+      const installers = assets.filter(asset => /\.(exe|msi)$/i.test(asset.name));
       const checksums = assets.filter(asset => /sha256|checksum/i.test(asset.name));
       const links = installers.map(asset => {
-        const kind = /\\.msi$/i.test(asset.name) ? "MSI" : "EXE";
+        const kind = /\.msi$/i.test(asset.name) ? "MSI" : "EXE";
         return '<a href="' + escapeHtml(asset.browser_download_url) + '" target="_blank" rel="noreferrer">Download ' + kind + ' · ' + escapeHtml(asset.name) + '</a>';
       });
       checksums.forEach(asset => links.push('<a href="' + escapeHtml(asset.browser_download_url) + '" target="_blank" rel="noreferrer">SHA-256 · ' + escapeHtml(asset.name) + '</a>'));
