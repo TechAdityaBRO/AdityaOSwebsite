@@ -44,3 +44,11 @@ The supplied Pinterest short link could not be resolved by Firecrawl or the avai
 - AdityaOS uses six original CSS-animated cursor agents to choreograph the hero's assembly: layout, type, motion, systems, detail and release. Hero content appears in sequence and a compact progress indicator tracks the intro.
 - The sequence plays once on page load, can be replayed with the hero control or the R key, and is decorative only. It does not control the real pointer, intercept clicks, or block navigation.
 - The intro is disabled for visitors who request reduced motion; mobile uses fewer visible agents. No external animation library or audio is used.
+
+
+## Full-page cursor build sequence
+- The cursor-agent intro is a fixed overlay, not a hero-only animation.
+- On first load, six labelled agents visit the navigation, hero, project/package cards, preference scope, security safeguards, live release panel, development section, and footer.
+- Agents move to real element bounds; a visible trace frame follows each target while the build HUD reports the current element and progress.
+- The sequence scrolls targets into view, can be replayed, and has a skip control. It does not click links or alter page content.
+- Respects reduced-motion preferences and uses native CSS and browser APIs only.
