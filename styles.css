@@ -282,8 +282,8 @@ button { font: inherit; }
 
 
 /* Visible editor handles and click feedback for the cursor design pass. */
-.build-stage { z-index: 90; }
-.build-agent { z-index: 92; }
+.build-stage { z-index: 80; }
+.build-agent { z-index: 82; }
 .build-trace { display:none; }
 .build-selection {
   position:fixed; z-index:91; display:none; pointer-events:none;
