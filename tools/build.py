@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools" / "crew-plan.json"
 OUTPUT = ROOT / "assets" / "crew-plan.json"
 DIST = ROOT / "dist"
+REQUIRED_PAGES = ["compare/index.html", "download/index.html", "security/index.html", "roadmap/index.html", "about/index.html"]
 ALLOWED_KEYS = {"selector", "name", "typeSelector"}
 VALID_TYPE_SELECTORS = {":self", "h1", "h2", "h3", ".eyebrow"}
 
@@ -68,6 +69,19 @@ def compile_plan() -> dict:
     return {"version": 1, "steps": steps}
 
 
+def validate_pages() -> None:
+    for relative in REQUIRED_PAGES:
+        page = ROOT / relative
+        if not page.is_file():
+            raise ValueError(f"required page is missing: {relative}")
+        html = page.read_text(encoding="utf-8")
+        if 'href="/styles.css"' not in html or 'src="/script.js"' not in html:
+            raise ValueError(f"{relative} must load the shared stylesheet and script")
+    for asset in ("assets/favicon.svg", "assets/adityaos-mark.svg"):
+        if not (ROOT / asset).is_file():
+            raise ValueError(f"required brand asset is missing: {asset}")
+
+
 def render(plan: dict) -> str:
     return json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
 
@@ -98,6 +112,7 @@ def main() -> int:
         parser.error("choose --check and/or --build")
 
     try:
+        validate_pages()
         compiled = render(compile_plan())
         if args.check:
             if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != compiled:
