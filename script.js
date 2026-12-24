@@ -129,3 +129,46 @@ async function loadReleases() {
 }
 
 loadReleases();
+
+
+// Simulated cursor crew: a one-shot page-assembly intro with a manual replay.
+(() => {
+  const root = document.documentElement;
+  const replay = document.querySelector(".replay-build");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const duration = 5900;
+  let finishTimer;
+
+  function finishBuild() {
+    root.classList.remove("build-enabled");
+    root.classList.add("build-complete");
+  }
+
+  function playBuild() {
+    if (reducedMotion.matches) return;
+    window.clearTimeout(finishTimer);
+    root.classList.remove("build-complete", "build-enabled");
+    // Force a style boundary so the CSS choreography can be replayed.
+    void root.offsetWidth;
+    root.classList.add("build-enabled");
+    finishTimer = window.setTimeout(finishBuild, duration);
+  }
+
+  if (replay && !reducedMotion.matches) {
+    replay.addEventListener("click", playBuild);
+    playBuild();
+    window.addEventListener("keydown", event => {
+      if (event.key.toLowerCase() !== "r" || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      if (target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName))) return;
+      playBuild();
+    });
+    reducedMotion.addEventListener?.("change", event => {
+      if (event.matches) {
+        window.clearTimeout(finishTimer);
+        root.classList.remove("build-enabled");
+        root.classList.add("build-complete");
+      }
+    });
+  }
+})();
