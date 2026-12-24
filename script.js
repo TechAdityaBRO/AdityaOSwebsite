@@ -259,7 +259,7 @@ loadReleases();
     hud.hidden=false;
     selection.classList.remove("is-visible");
     agents.forEach((agent,index)=>{agent.style.opacity=index<4?"1":"0";agent._point=null;agent.getAnimations().forEach(a=>a.cancel());});
-    const targets=steps.map(([selector,name])=>({selector,name,target:document.querySelector(selector)}))
+    const targets=steps.map(step=>({...step,target:document.querySelector(step.selector)}))
       .filter(item=>item.target);
     let completed=0;
     for(const item of targets) {
